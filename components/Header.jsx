@@ -19,6 +19,7 @@ export default function Header({ onOpenSidebar, user }) {
       <Button
         variant="ghost"
         size="icon"
+        className="lg:invisible"
         onClick={onOpenSidebar}
         aria-label="Abrir menu"
       >
