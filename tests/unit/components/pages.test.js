@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { SWRConfig } from "swr";
 import CalendarioPage from "pages/calendario/index.js";
 import Home from "pages/index.js";
+import FalarComDeusPage from "pages/falar-com-deus/index.js";
 import TemposPage from "pages/tempos/index.js";
 import { useToday } from "hooks/useToday.js";
 import { useUser } from "hooks/useUser.js";
@@ -171,6 +172,68 @@ test("the calendar starts at today, even on an ordinary day", () => {
   expect(html).toContain("(hoje)");
   expect(html).toContain("Ver dias anteriores");
   expect(html).not.toContain("Imaculada Conceição");
+});
+
+describe("Falar com Deus", () => {
+  const date = "2026-12-25";
+  const meditation = {
+    date,
+    title: "MEDITAÇÃO DE NATAL",
+    html: "<p>Texto.</p>",
+    is_confirmed: true,
+  };
+  const withMeditation = (isDone) => ({
+    [`/api/v1/meditations/${date}`]: meditation,
+    [`/api/v1/routine?date=${date}`]: {
+      ...routine,
+      items: [
+        {
+          id: "m",
+          title: "Meditação: Falar com Deus",
+          template_slug: "meditacao",
+          period: "morning",
+          is_done: isDone,
+        },
+      ],
+    },
+  });
+
+  function renderPage(user, fallback) {
+    useToday.mockReturnValue({ date, hour: 9 });
+    useUser.mockReturnValue({ user, isLoading: false });
+    return renderToStaticMarkup(
+      <SWRConfig value={{ fallback }}>
+        <FalarComDeusPage />
+      </SWRConfig>,
+    );
+  }
+
+  test("is on the home page only while it is part of the routine", () => {
+    const toRead = renderHome({ user, date, fallback: withMeditation(false) });
+    expect(toRead).toContain("MEDITAÇÃO DE NATAL");
+    expect(toRead).toContain("Ler a meditação");
+
+    const read = renderHome({ user, date, fallback: withMeditation(true) });
+    expect(read).toContain("Você já leu o Falar com Deus de hoje");
+    expect(read).not.toContain("Ler a meditação");
+
+    const without = renderHome({
+      user,
+      date,
+      fallback: { [`/api/v1/routine?date=${date}`]: routine },
+    });
+    expect(without).not.toContain("Falar com Deus");
+  });
+
+  test("shows at the end of the text whether it was read", () => {
+    expect(renderPage(user, withMeditation(false))).toContain("Já li");
+    expect(renderPage(user, withMeditation(true))).toContain(
+      "Lida e marcada na sua rotina",
+    );
+    const visitor = renderPage(null, withMeditation(false));
+    expect(visitor).toContain("Texto.");
+    expect(visitor).not.toContain("Já li");
+  });
 });
 
 test("the seasons page offers the catalogue and one reading", () => {

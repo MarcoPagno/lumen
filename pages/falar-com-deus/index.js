@@ -1,4 +1,5 @@
 import useSWR from "swr";
+import MeditationProgress from "components/MeditationProgress.jsx";
 import { useToday } from "hooks/useToday.js";
 import { fetchAPI } from "utils/fetcher.js";
 import { formatDate } from "utils/dates.js";
@@ -66,6 +67,9 @@ export default function FalarComDeusPage() {
         className="prose max-w-none dark:prose-invert"
         dangerouslySetInnerHTML={{ __html: meditation.html }}
       />
+      {meditation.is_confirmed !== false && (
+        <MeditationProgress key={meditation.date} date={meditation.date} />
+      )}
       <SourceLink />
     </div>
   );

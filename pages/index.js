@@ -11,6 +11,7 @@ import IndulgenceCard from "components/today/IndulgenceCard.jsx";
 import LiturgicalHero from "components/today/LiturgicalHero.jsx";
 import PenanceCard from "components/today/PenanceCard.jsx";
 import ForgottenYesterday from "components/today/ForgottenYesterday.jsx";
+import MeditationCard from "components/today/MeditationCard.jsx";
 import QuickReading from "components/today/QuickReading.jsx";
 import SeasonCard from "components/today/SeasonCard.jsx";
 import WeekRecord from "components/today/WeekRecord.jsx";
@@ -35,6 +36,7 @@ export default function Home() {
       {user?.features?.includes("read:routine:self") && (
         <SeasonCard date={today.date} />
       )}
+      <MeditationCard date={today.date} />
       {user?.features?.includes("read:reading") && <QuickReading />}
       {user?.features?.includes("read:routine:self") ? (
         <Routine user={user} today={today} day={day} />
