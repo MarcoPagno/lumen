@@ -4,10 +4,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { useRouter } from "next/router";
 import NavMenu from "components/NavMenu.jsx";
 import SectionTabs from "components/SectionTabs.jsx";
+import { useToday } from "hooks/useToday.js";
 import { useUser } from "hooks/useUser.js";
 import features from "models/features.json";
 import { ADMIN_PAGES, SECTIONS } from "utils/navigation.js";
 
+jest.mock("hooks/useToday.js");
 jest.mock("next/router", () => ({ useRouter: jest.fn() }));
 jest.mock("hooks/useUser.js");
 
@@ -61,6 +63,18 @@ describe("Navigation", () => {
     expect(html).toMatch(
       /aria-current="true"[^>]*href="\/leituras"|href="\/leituras"[^>]*aria-current="true"/,
     );
+  });
+
+  test("puts the season in evidence, in its colour, when it is near", () => {
+    useToday.mockReturnValue({ date: "2027-02-03" });
+    const near = renderAt("/", <NavMenu />);
+    expect(near).toContain("Começa em 7 dias");
+    expect(near).toContain('data-liturgical="violet"');
+
+    useToday.mockReturnValue({ date: "2027-07-01" });
+    const far = renderAt("/", <NavMenu />);
+    expect(far).toContain("Quaresma e Advento");
+    expect(far).not.toContain("data-liturgical");
   });
 
   test("shows visitors only the public sections", () => {

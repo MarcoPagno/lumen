@@ -1,0 +1,630 @@
+{
+  "lent": {
+    "groups": [
+      {
+        "slug": "jejum",
+        "title": "Jejum e renúncia"
+      },
+      {
+        "slug": "oracao",
+        "title": "Oração"
+      },
+      {
+        "slug": "caridade",
+        "title": "Esmola e caridade"
+      }
+    ],
+    "offerings": [
+      {
+        "slug": "sem-refrigerante",
+        "group": "jejum",
+        "title": "Ficar sem refrigerante",
+        "weekdays": [1, 2, 3, 4, 5, 6]
+      },
+      {
+        "slug": "sem-doces",
+        "group": "jejum",
+        "title": "Ficar sem doces",
+        "weekdays": [1, 2, 3, 4, 5, 6]
+      },
+      {
+        "slug": "sem-alcool",
+        "group": "jejum",
+        "title": "Ficar sem bebida alcoólica",
+        "weekdays": [1, 2, 3, 4, 5, 6]
+      },
+      {
+        "slug": "sem-beliscar",
+        "group": "jejum",
+        "title": "Não comer entre as refeições",
+        "weekdays": [1, 2, 3, 4, 5, 6]
+      },
+      {
+        "slug": "sem-redes",
+        "group": "jejum",
+        "title": "Ficar sem redes sociais",
+        "cue": "Fora o que o trabalho exigir",
+        "weekdays": [1, 2, 3, 4, 5, 6]
+      },
+      {
+        "slug": "sem-telas-noite",
+        "group": "jejum",
+        "title": "Desligar as telas uma hora antes de dormir",
+        "weekdays": [1, 2, 3, 4, 5, 6],
+        "period": "evening"
+      },
+      {
+        "slug": "sem-soneca",
+        "group": "jejum",
+        "title": "Levantar na hora, sem adiar o despertador",
+        "weekdays": [1, 2, 3, 4, 5, 6],
+        "period": "morning"
+      },
+      {
+        "slug": "sem-carne-sexta",
+        "group": "jejum",
+        "title": "Não comer carne às sextas",
+        "weekdays": [5]
+      },
+      {
+        "slug": "terco",
+        "group": "oracao",
+        "title": "Rezar o terço todos os dias",
+        "link": "/oracoes#terco",
+        "covered_by": "terco"
+      },
+      {
+        "slug": "via-sacra",
+        "group": "oracao",
+        "title": "Rezar a Via-Sacra",
+        "cue": "Na igreja, se puder",
+        "weekdays": [5]
+      },
+      {
+        "slug": "missa-semana",
+        "group": "oracao",
+        "title": "Ir à missa num dia de semana",
+        "weekdays": [3],
+        "covered_by": "missa-semana"
+      },
+      {
+        "slug": "adoracao",
+        "group": "oracao",
+        "title": "Meia hora diante do Santíssimo",
+        "weekdays": [4]
+      },
+      {
+        "slug": "salmo-misericordia",
+        "group": "oracao",
+        "title": "Rezar o Salmo 50 (51), “Tende piedade”",
+        "cue": "Antes de dormir",
+        "weekdays": [5],
+        "period": "evening"
+      },
+      {
+        "slug": "silencio",
+        "group": "oracao",
+        "title": "Dez minutos de silêncio com Deus",
+        "period": "morning"
+      },
+      {
+        "slug": "esmola",
+        "group": "caridade",
+        "title": "Dar aos pobres o que economizei na semana",
+        "weekdays": [6]
+      },
+      {
+        "slug": "sem-reclamar",
+        "group": "caridade",
+        "title": "Passar o dia sem reclamar"
+      },
+      {
+        "slug": "falar-bem",
+        "group": "caridade",
+        "title": "Não falar mal de ninguém"
+      },
+      {
+        "slug": "servico-escondido",
+        "group": "caridade",
+        "title": "Fazer um serviço em casa sem que ninguém peça"
+      },
+      {
+        "slug": "visitar",
+        "group": "caridade",
+        "title": "Visitar ou ligar para alguém sozinho ou doente",
+        "weekdays": [0]
+      }
+    ],
+    "readings": [
+      {
+        "slug": "evangelho",
+        "title": "São Marcos e São João",
+        "description": "Um capítulo por dia, de segunda a sábado, na sua Bíblia. Chega à Paixão na Sexta-feira Santa.",
+        "weekdays": [1, 2, 3, 4, 5, 6],
+        "entries": [
+          {
+            "title": "Salmo 50 (51)"
+          },
+          {
+            "title": "São Marcos 1"
+          },
+          {
+            "title": "São Marcos 2"
+          },
+          {
+            "title": "São Marcos 3"
+          },
+          {
+            "title": "São Marcos 4"
+          },
+          {
+            "title": "São Marcos 5"
+          },
+          {
+            "title": "São Marcos 6"
+          },
+          {
+            "title": "São Marcos 7"
+          },
+          {
+            "title": "São Marcos 8"
+          },
+          {
+            "title": "São Marcos 9"
+          },
+          {
+            "title": "São Marcos 10"
+          },
+          {
+            "title": "São Marcos 11"
+          },
+          {
+            "title": "São Marcos 12"
+          },
+          {
+            "title": "São Marcos 13"
+          },
+          {
+            "title": "São Marcos 14"
+          },
+          {
+            "title": "São Marcos 15"
+          },
+          {
+            "title": "São Marcos 16"
+          },
+          {
+            "title": "Isaías 52,13–53,12, o Servo sofredor"
+          },
+          {
+            "title": "Filipenses 2,1-11"
+          },
+          {
+            "title": "Romanos 5"
+          },
+          {
+            "title": "São João 1"
+          },
+          {
+            "title": "São João 2"
+          },
+          {
+            "title": "São João 3"
+          },
+          {
+            "title": "São João 4"
+          },
+          {
+            "title": "São João 5"
+          },
+          {
+            "title": "São João 6"
+          },
+          {
+            "title": "São João 7"
+          },
+          {
+            "title": "São João 8"
+          },
+          {
+            "title": "São João 9"
+          },
+          {
+            "title": "São João 10"
+          },
+          {
+            "title": "São João 11"
+          },
+          {
+            "title": "São João 12"
+          },
+          {
+            "title": "São João 13"
+          },
+          {
+            "title": "São João 14"
+          },
+          {
+            "title": "São João 15"
+          },
+          {
+            "title": "São João 16"
+          },
+          {
+            "title": "São João 17"
+          },
+          {
+            "title": "São João 18"
+          },
+          {
+            "title": "São João 19"
+          },
+          {
+            "title": "1 Pedro 3,18-22"
+          }
+        ]
+      },
+      {
+        "slug": "papas",
+        "title": "Os Papas sobre a Quaresma",
+        "description": "Uma mensagem curta por domingo, para ler aqui mesmo: jejum, esmola, misericórdia e a Cruz.",
+        "weekdays": [0],
+        "entries": [
+          {
+            "title": "Escutar e jejuar",
+            "text": "escutar-e-jejuar",
+            "author": "Leão XIV, 2026",
+            "url": "https://www.vatican.va/content/leo-xiv/pt/messages/lent/documents/20260205-messaggio-quaresima.html"
+          },
+          {
+            "title": "O sentido do jejum",
+            "text": "sentido-do-jejum",
+            "author": "Bento XVI, 2009",
+            "url": "https://www.vatican.va/content/benedict-xvi/pt/messages/lent/documents/hf_ben-xvi_mes_20081211_lent-2009.html"
+          },
+          {
+            "title": "O sentido da esmola",
+            "text": "sentido-da-esmola",
+            "author": "Bento XVI, 2008",
+            "url": "https://www.vatican.va/content/benedict-xvi/pt/messages/lent/documents/hf_ben-xvi_mes_20071030_lent-2008.html"
+          },
+          {
+            "title": "As obras de misericórdia",
+            "text": "obras-de-misericordia",
+            "author": "Francisco, 2016",
+            "url": "https://www.vatican.va/content/francesco/pt/messages/lent/documents/papa-francesco_20151004_messaggio-quaresima2016.html"
+          },
+          {
+            "title": "Renovar a fé, a esperança e a caridade",
+            "text": "fe-esperanca-caridade",
+            "author": "Francisco, 2021",
+            "url": "https://www.vatican.va/content/francesco/pt/messages/lent/documents/papa-francesco_20201111_messaggio-quaresima2021.html"
+          },
+          {
+            "title": "Hão de olhar para Aquele que trespassaram",
+            "text": "aquele-que-trespassaram",
+            "author": "Bento XVI, 2007",
+            "url": "https://www.vatican.va/content/benedict-xvi/pt/messages/lent/documents/hf_ben-xvi_mes_20061121_lent-2007.html"
+          }
+        ]
+      },
+      {
+        "slug": "sofrimento",
+        "title": "O sentido do sofrimento",
+        "description": "A carta Salvifici doloris, de São João Paulo II, em seis domingos. Mais densa: cerca de 15 minutos cada parte.",
+        "weekdays": [0],
+        "entries": [
+          {
+            "title": "O mundo do sofrimento humano",
+            "text": "salvifici-doloris-1",
+            "author": "São João Paulo II, Salvifici doloris",
+            "url": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/1984/documents/hf_jp-ii_apl_11021984_salvifici-doloris.html",
+            "sections": [[1, 8]]
+          },
+          {
+            "title": "Em busca do porquê",
+            "text": "salvifici-doloris-2",
+            "author": "São João Paulo II, Salvifici doloris",
+            "url": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/1984/documents/hf_jp-ii_apl_11021984_salvifici-doloris.html",
+            "sections": [[9, 13]]
+          },
+          {
+            "title": "O sofrimento vencido pelo amor",
+            "text": "salvifici-doloris-3",
+            "author": "São João Paulo II, Salvifici doloris",
+            "url": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/1984/documents/hf_jp-ii_apl_11021984_salvifici-doloris.html",
+            "sections": [[14, 18]]
+          },
+          {
+            "title": "Participar nos sofrimentos de Cristo",
+            "text": "salvifici-doloris-4",
+            "author": "São João Paulo II, Salvifici doloris",
+            "url": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/1984/documents/hf_jp-ii_apl_11021984_salvifici-doloris.html",
+            "sections": [[19, 24]]
+          },
+          {
+            "title": "O Evangelho do sofrimento",
+            "text": "salvifici-doloris-5",
+            "author": "São João Paulo II, Salvifici doloris",
+            "url": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/1984/documents/hf_jp-ii_apl_11021984_salvifici-doloris.html",
+            "sections": [[25, 27]]
+          },
+          {
+            "title": "O bom samaritano",
+            "text": "salvifici-doloris-6",
+            "author": "São João Paulo II, Salvifici doloris",
+            "url": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/1984/documents/hf_jp-ii_apl_11021984_salvifici-doloris.html",
+            "sections": [[28, 31]]
+          }
+        ]
+      }
+    ]
+  },
+  "advent": {
+    "groups": [
+      {
+        "slug": "oracao",
+        "title": "Oração"
+      },
+      {
+        "slug": "renuncia",
+        "title": "Pequenas renúncias"
+      },
+      {
+        "slug": "caridade",
+        "title": "Caridade"
+      }
+    ],
+    "offerings": [
+      {
+        "slug": "coroa",
+        "group": "oracao",
+        "title": "Acender a coroa do Advento e rezar em família",
+        "weekdays": [0]
+      },
+      {
+        "slug": "vem-senhor",
+        "group": "oracao",
+        "title": "Rezar “Vem, Senhor Jesus” ao acordar",
+        "period": "morning"
+      },
+      {
+        "slug": "um-misterio",
+        "group": "oracao",
+        "title": "Rezar ao menos um mistério do terço",
+        "link": "/oracoes#terco",
+        "covered_by": "terco"
+      },
+      {
+        "slug": "anunciacao",
+        "group": "oracao",
+        "title": "Cinco minutos diante do presépio, com Maria",
+        "period": "evening"
+      },
+      {
+        "slug": "novena",
+        "group": "oracao",
+        "title": "Novena de Natal",
+        "cue": "De 16 a 24 de dezembro",
+        "from": "12-16",
+        "to": "12-24"
+      },
+      {
+        "slug": "confissao",
+        "group": "oracao",
+        "title": "Preparar a confissão antes do Natal",
+        "cue": "Na última semana as filas são grandes",
+        "weekdays": [6]
+      },
+      {
+        "slug": "um-doce",
+        "group": "renuncia",
+        "title": "Deixar um doce para o Natal",
+        "weekdays": [1, 2, 3, 4, 5, 6]
+      },
+      {
+        "slug": "mesa-sem-celular",
+        "group": "renuncia",
+        "title": "Fazer as refeições sem celular"
+      },
+      {
+        "slug": "menos-tela",
+        "group": "renuncia",
+        "title": "Meia hora a menos de tela",
+        "weekdays": [1, 2, 3, 4, 5, 6],
+        "period": "evening"
+      },
+      {
+        "slug": "menos-compras",
+        "group": "renuncia",
+        "title": "Não comprar o que não preciso",
+        "weekdays": [1, 2, 3, 4, 5, 6]
+      },
+      {
+        "slug": "gesto-escondido",
+        "group": "caridade",
+        "title": "Um gesto de bondade que ninguém veja"
+      },
+      {
+        "slug": "doar",
+        "group": "caridade",
+        "title": "Separar algo bom para doar",
+        "weekdays": [6]
+      },
+      {
+        "slug": "reconciliar",
+        "group": "caridade",
+        "title": "Procurar alguém de quem me afastei",
+        "weekdays": [0]
+      }
+    ],
+    "readings": [
+      {
+        "slug": "lucas",
+        "title": "São Lucas até o Natal",
+        "description": "Um capítulo por dia de dezembro, na sua Bíblia; em novembro, as profecias de Isaías. Termina no dia 24.",
+        "entries": [
+          {
+            "title": "Isaías 2,1-5"
+          },
+          {
+            "title": "Isaías 7,10-16"
+          },
+          {
+            "title": "Isaías 9,1-6"
+          },
+          {
+            "title": "Isaías 11,1-10"
+          },
+          {
+            "title": "São Lucas 1"
+          },
+          {
+            "title": "São Lucas 2"
+          },
+          {
+            "title": "São Lucas 3"
+          },
+          {
+            "title": "São Lucas 4"
+          },
+          {
+            "title": "São Lucas 5"
+          },
+          {
+            "title": "São Lucas 6"
+          },
+          {
+            "title": "São Lucas 7"
+          },
+          {
+            "title": "São Lucas 8"
+          },
+          {
+            "title": "São Lucas 9"
+          },
+          {
+            "title": "São Lucas 10"
+          },
+          {
+            "title": "São Lucas 11"
+          },
+          {
+            "title": "São Lucas 12"
+          },
+          {
+            "title": "São Lucas 13"
+          },
+          {
+            "title": "São Lucas 14"
+          },
+          {
+            "title": "São Lucas 15"
+          },
+          {
+            "title": "São Lucas 16"
+          },
+          {
+            "title": "São Lucas 17"
+          },
+          {
+            "title": "São Lucas 18"
+          },
+          {
+            "title": "São Lucas 19"
+          },
+          {
+            "title": "São Lucas 20"
+          },
+          {
+            "title": "São Lucas 21"
+          },
+          {
+            "title": "São Lucas 22"
+          },
+          {
+            "title": "São Lucas 23"
+          },
+          {
+            "title": "São Lucas 24"
+          }
+        ]
+      },
+      {
+        "slug": "presepio",
+        "title": "O significado do presépio",
+        "description": "Uma carta breve do Papa Francisco, em quatro domingos, para ler aqui mesmo.",
+        "weekdays": [0],
+        "entries": [
+          {
+            "title": "A origem do presépio",
+            "text": "presepio-1",
+            "author": "Francisco, Admirabile signum",
+            "url": "https://www.vatican.va/content/francesco/pt/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html",
+            "sections": [[1, 3]]
+          },
+          {
+            "title": "O céu, as ruínas e os pastores",
+            "text": "presepio-2",
+            "author": "Francisco, Admirabile signum",
+            "url": "https://www.vatican.va/content/francesco/pt/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html",
+            "sections": [[4, 6]]
+          },
+          {
+            "title": "Maria, José e o Menino",
+            "text": "presepio-3",
+            "author": "Francisco, Admirabile signum",
+            "url": "https://www.vatican.va/content/francesco/pt/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html",
+            "sections": [[7, 8]]
+          },
+          {
+            "title": "Os Magos e a nossa casa",
+            "text": "presepio-4",
+            "author": "Francisco, Admirabile signum",
+            "url": "https://www.vatican.va/content/francesco/pt/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html",
+            "sections": [[9, 10]]
+          }
+        ]
+      },
+      {
+        "slug": "esperanca",
+        "title": "Salvos na esperança",
+        "description": "Trechos da encíclica Spe salvi, de Bento XVI, em quatro domingos. Mais densa.",
+        "weekdays": [0],
+        "entries": [
+          {
+            "title": "A fé é esperança",
+            "text": "spe-salvi-1",
+            "author": "Bento XVI, Spe salvi",
+            "url": "https://www.vatican.va/content/benedict-xvi/pt/encyclicals/documents/hf_ben-xvi_enc_20071130_spe-salvi.html",
+            "sections": [[1, 3]]
+          },
+          {
+            "title": "A vida eterna",
+            "text": "spe-salvi-2",
+            "author": "Bento XVI, Spe salvi",
+            "url": "https://www.vatican.va/content/benedict-xvi/pt/encyclicals/documents/hf_ben-xvi_enc_20071130_spe-salvi.html",
+            "sections": [[10, 15]]
+          },
+          {
+            "title": "A verdadeira esperança",
+            "text": "spe-salvi-3",
+            "author": "Bento XVI, Spe salvi",
+            "url": "https://www.vatican.va/content/benedict-xvi/pt/encyclicals/documents/hf_ben-xvi_enc_20071130_spe-salvi.html",
+            "sections": [[24, 31]]
+          },
+          {
+            "title": "A oração e Maria, estrela da esperança",
+            "text": "spe-salvi-4",
+            "author": "Bento XVI, Spe salvi",
+            "url": "https://www.vatican.va/content/benedict-xvi/pt/encyclicals/documents/hf_ben-xvi_enc_20071130_spe-salvi.html",
+            "sections": [
+              [32, 34],
+              [49, 50]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

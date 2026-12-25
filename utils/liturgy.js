@@ -1,4 +1,5 @@
 import liturgicalCalendar from "models/liturgical-calendar.js";
+import seasonModel from "models/season.js";
 import { getMysteries } from "utils/prayers.js";
 import localDate from "infra/date.js";
 
@@ -35,7 +36,8 @@ export function isNoteworthy(day) {
 }
 
 // Adapts the ready-made items to the day: Regina Caeli replaces the Angelus in
-// Eastertide, and the Rosary shows which mysteries to pray.
+// Eastertide, the Rosary shows which mysteries to pray, and the reading of the
+// season shows the text of the day.
 export function adaptItem(item, date) {
   if (item.template_slug === "angelus" && item.title === "Angelus") {
     const { marian_antiphon } = liturgicalCalendar.getDay(date);
@@ -48,6 +50,17 @@ export function adaptItem(item, date) {
   if (item.template_slug === "terco") {
     const { name } = getMysteries(localDate.getWeekday(date));
     return { ...item, cue: [name, item.cue].filter(Boolean).join(". ") };
+  }
+  const reading = item.season && seasonModel.findReading(item.template_slug);
+  if (reading) {
+    const season = seasonModel.findUpcoming(item.season, date);
+    const entry = season && seasonModel.getReadingEntry(season, reading, date);
+    if (!entry) return item;
+    return {
+      ...item,
+      cue: entry.title,
+      link: entry.text ? `/tempos/${entry.text}` : item.link,
+    };
   }
   return item;
 }

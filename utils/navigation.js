@@ -6,12 +6,27 @@ import {
   House,
   ListChecks,
   NotebookPen,
+  Sprout,
 } from "lucide-react";
 
 // The menu shows one entry per section; the pages of a section are the tabs at
 // the top of each of them. `related` pages belong to it without having a tab.
 export const SECTIONS = [
   { label: "Hoje", icon: House, pages: [{ href: "/", label: "Hoje" }] },
+  {
+    key: "season",
+    label: "Quaresma e Advento",
+    hint: "Oferecimentos e leituras",
+    icon: Sprout,
+    pages: [
+      {
+        href: "/tempos",
+        label: "Quaresma e Advento",
+        feature: "read:routine:self",
+      },
+    ],
+    related: ["/tempos/[text]"],
+  },
   {
     label: "Leitura",
     hint: "Ler agora, livros, metas",

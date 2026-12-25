@@ -149,6 +149,38 @@ function extractDocumentHtml(pageHtml) {
   return content.toString();
 }
 
+// Keeps only the numbered paragraphs within the ranges, e.g. [[1, 3], [9, 10]],
+// along with the headings right before them.
+function extractSections(documentHtml, ranges) {
+  const isWanted = (number) =>
+    ranges.some(([first, last]) => number >= first && number <= last);
+  const blocks = parse(documentHtml).childNodes.filter(
+    (node) => node.nodeType === NodeType.ELEMENT_NODE,
+  );
+
+  const kept = [];
+  let headings = [];
+  let current = 0;
+
+  for (const block of blocks) {
+    const text = block.text.replace(/\s+/g, " ").trim();
+    if (!text) continue;
+
+    if (Number(/^(\d+)\s*\./.exec(text)?.[1]) === current + 1) {
+      current++;
+      if (isWanted(current)) kept.push(...headings, block.toString());
+      headings = [];
+    } else if (text.length < 100 && !/[.;:,!»”"]$/.test(text)) {
+      headings.push(block.toString());
+    } else if (isWanted(current)) {
+      kept.push(...headings, block.toString());
+      headings = [];
+    }
+  }
+
+  return kept.join("");
+}
+
 function toSentenceCase(text) {
   if (text !== text.toUpperCase()) return text;
   const lower = text.toLowerCase();
@@ -274,6 +306,7 @@ const vatican = {
   fetchPage,
   discover,
   extractDocumentHtml,
+  extractSections,
   extractCatechismUnits,
 };
 

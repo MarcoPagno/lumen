@@ -13,14 +13,18 @@ export default function CheckRow({
   isExpanded,
   href,
   isLiturgical = false,
+  tag,
+  keepsTitle = false,
   children,
 }) {
+  const seasonColor = tag ? "violet" : undefined;
   const isAutomatic = Boolean(onExpand || href);
   const className =
     "flex min-h-12 flex-1 cursor-pointer items-start gap-3 py-3 text-left";
-  const doneColors = isLiturgical
-    ? "border-liturgical bg-liturgical text-card"
-    : "border-primary bg-primary text-primary-foreground";
+  const doneColors =
+    isLiturgical || tag
+      ? "border-liturgical bg-liturgical text-card"
+      : "border-primary bg-primary text-primary-foreground";
 
   const content = (
     <>
@@ -36,7 +40,10 @@ export default function CheckRow({
       </span>
       <span className="min-w-0 flex-1">
         <span
-          className={cn("block font-medium", isDone && "text-muted-foreground")}
+          className={cn(
+            "block font-medium",
+            isDone && !keepsTitle && "text-muted-foreground",
+          )}
         >
           {title}
           {isAutomatic && (
@@ -45,6 +52,11 @@ export default function CheckRow({
             </span>
           )}
         </span>
+        {tag && (
+          <span className="mr-2 inline-block rounded-full bg-liturgical-soft px-2.5 py-0.5 text-xs font-medium text-liturgical">
+            {tag}
+          </span>
+        )}
         {detail && (
           <span className="block text-sm text-muted-foreground">{detail}</span>
         )}
@@ -54,7 +66,7 @@ export default function CheckRow({
 
   if (href) {
     return (
-      <li>
+      <li data-liturgical={seasonColor}>
         <Link href={href} className={className}>
           {content}
           <ChevronRight aria-hidden="true" className="mt-1 size-5 shrink-0" />
@@ -65,7 +77,7 @@ export default function CheckRow({
 
   if (onExpand) {
     return (
-      <li className="flex flex-col">
+      <li data-liturgical={seasonColor} className="flex flex-col">
         <button
           type="button"
           aria-expanded={isExpanded}
@@ -87,7 +99,7 @@ export default function CheckRow({
   }
 
   return (
-    <li className="flex items-start gap-2">
+    <li data-liturgical={seasonColor} className="flex items-start gap-2">
       {onToggle ? (
         <button
           type="button"

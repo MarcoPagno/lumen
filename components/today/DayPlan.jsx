@@ -9,6 +9,7 @@ import DiaryForm from "components/DiaryForm.jsx";
 import FormError from "components/FormError.jsx";
 import CheckRow from "components/today/CheckRow.jsx";
 import GoalLogForm from "components/today/GoalLogForm.jsx";
+import seasonModel from "models/season.js";
 import routineService from "services/routineService.js";
 import { parseApiError } from "utils/api.js";
 import { fetchAPI } from "utils/fetcher.js";
@@ -186,6 +187,7 @@ function PlanItem({ item, goals, date, onToggle, onChange }) {
     <CheckRow
       title={item.title}
       detail={item.cue}
+      tag={seasonModel.getName(item.season)}
       isDone={item.is_done}
       onToggle={onToggle}
     >

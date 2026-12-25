@@ -3,6 +3,7 @@ import localDate from "infra/date.js";
 import { ValidationError, NotFoundError } from "infra/errors.js";
 import readingGoalModel from "models/reading-goal.js";
 import reviewModel from "models/review.js";
+import seasonModel from "models/season.js";
 import templates from "models/routine-templates.json";
 
 const PERIODS = ["morning", "afternoon", "evening", "anytime"];
@@ -17,6 +18,7 @@ const ITEM_COLUMNS = `
   *,
   to_char(due_date, 'YYYY-MM-DD') AS due_date,
   to_char(start_date, 'YYYY-MM-DD') AS start_date,
+  to_char(end_date, 'YYYY-MM-DD') AS end_date,
   to_char(archived_date, 'YYYY-MM-DD') AS archived_date,
   to_char(penance_since, 'YYYY-MM-DD') AS penance_since`;
 
@@ -198,6 +200,7 @@ function isDoneOn(history, item, date) {
 
 function isScheduledOn(history, item, date) {
   if (item.start_date > date) return false;
+  if (item.end_date && item.end_date < date) return false;
   if (item.archived_date && item.archived_date <= date) return false;
 
   if (item.auto_source && !history.autoStatus[item.auto_source].has(date)) {
@@ -263,15 +266,17 @@ async function insertTemplates(userId, chosenTemplates) {
     weekdays: template.weekdays ?? EVERY_DAY,
     is_essential: template.is_essential ?? false,
     position: templates.indexOf(template),
+    start_date: template.start_date ?? localDate.getTodayDateOnly(),
   }));
 
   return await findRows(
     `INSERT INTO routine_items
-       (user_id, template_slug, title, cue, period, weekdays, link, auto_source, is_essential, position, start_date)
-     SELECT $1, t.slug, t.title, t.cue, t.period, t.weekdays, t.link, t.auto_source, t.is_essential, t.position, $3
+       (user_id, template_slug, title, cue, period, weekdays, link, auto_source, is_essential, position, start_date, end_date, season)
+     SELECT $1, t.slug, t.title, t.cue, t.period, t.weekdays, t.link, t.auto_source, t.is_essential, t.position, t.start_date, t.end_date, t.season
      FROM jsonb_to_recordset($2::jsonb) AS t(
        slug text, title text, cue text, period text, weekdays integer[],
-       link text, auto_source text, is_essential boolean, position integer
+       link text, auto_source text, is_essential boolean, position integer,
+       start_date date, end_date date, season text
      )
      ON CONFLICT (user_id, template_slug) DO UPDATE SET
        penance_since = CASE
@@ -281,7 +286,7 @@ async function insertTemplates(userId, chosenTemplates) {
        archived_date = NULL,
        updated_at = timezone('utc', now())
      RETURNING ${ITEM_COLUMNS};`,
-    [userId, JSON.stringify(rows), localDate.getTodayDateOnly()],
+    [userId, JSON.stringify(rows)],
   );
 }
 
@@ -292,16 +297,23 @@ async function findAllItems(userId) {
      WHERE
        user_id = $1
        AND archived_date IS NULL
+       AND (end_date IS NULL OR end_date >= $2)
        AND (
          due_date IS NULL
          OR NOT EXISTS (SELECT 1 FROM routine_checks c WHERE c.item_id = routine_items.id)
        )
      ORDER BY routine_items.position, routine_items.created_at;`,
-    [userId],
+    [userId, localDate.getTodayDateOnly()],
   );
 }
 
 async function createItem(userId, inputValues) {
+  const season = inputValues.season ? findSeason(inputValues.season) : null;
+
+  if (season && inputValues.template_slug) {
+    return await createSeasonChoice(userId, season, inputValues.template_slug);
+  }
+
   if (inputValues.template_slug) {
     const template = templates.find(
       (item) => item.slug === inputValues.template_slug,
@@ -325,12 +337,15 @@ async function createItem(userId, inputValues) {
     penance_on_miss: false,
     ...pickEditable(inputValues),
   });
+  if (season && item.due_date) throw oneOffError();
+
   const today = localDate.getTodayDateOnly();
+  const startDate = season && season.start > today ? season.start : today;
 
   const rows = await findRows(
     `INSERT INTO routine_items
-       (user_id, title, cue, period, weekdays, due_date, is_essential, penance_since, start_date)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+       (user_id, title, cue, period, weekdays, due_date, is_essential, penance_since, start_date, end_date, season)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
      RETURNING ${ITEM_COLUMNS};`,
     [
       userId,
@@ -340,11 +355,70 @@ async function createItem(userId, inputValues) {
       item.weekdays,
       item.due_date,
       item.is_essential,
-      item.penance_on_miss ? today : null,
-      today,
+      item.penance_on_miss ? startDate : null,
+      startDate,
+      season?.end ?? null,
+      season?.key ?? null,
     ],
   );
   return rows[0];
+}
+
+function findSeason(key) {
+  const season = seasonModel.findUpcoming(key, localDate.getTodayDateOnly());
+  if (!season) {
+    throw new ValidationError({
+      message: "This season is over or doesn't exist",
+      action: "Choose the current season or the next one",
+    });
+  }
+  return season;
+}
+
+async function createSeasonChoice(userId, season, slug) {
+  const today = localDate.getTodayDateOnly();
+  const choice = seasonModel.getChoice(season, slug);
+
+  if (!choice || choice.end_date < today) {
+    throw new ValidationError({
+      message: "Unknown season offering",
+      action: "Choose one of the suggestions of the season",
+    });
+  }
+
+  await createDefaultItems(userId);
+
+  // One reading per season: choosing another replaces it.
+  if (choice.is_reading) {
+    await database.query({
+      text: `
+        UPDATE routine_items
+        SET archived_date = $4, updated_at = timezone('utc', now())
+        WHERE
+          user_id = $1
+          AND season = $2
+          AND template_slug <> $3
+          AND starts_with(template_slug, $2 || ':leitura-')
+          AND archived_date IS NULL;`,
+      values: [userId, season.key, choice.slug, today],
+    });
+  }
+
+  const [item] = await insertTemplates(userId, [
+    {
+      ...choice,
+      season: season.key,
+      start_date: choice.start_date > today ? choice.start_date : today,
+    },
+  ]);
+  return item;
+}
+
+function oneOffError() {
+  return new ValidationError({
+    message: "This item can't be a one-off task",
+    action: "Choose the days of the week instead",
+  });
 }
 
 async function updateItem(itemId, userId, inputValues) {
@@ -362,11 +436,8 @@ async function updateItem(itemId, userId, inputValues) {
     });
   }
 
-  if (item.due_date && current.auto_source) {
-    throw new ValidationError({
-      message: "Automatic items can't be one-off tasks",
-      action: "Choose the days of the week instead",
-    });
+  if (item.due_date && (current.auto_source || current.season)) {
+    throw oneOffError();
   }
 
   // Past days were lived under the old schedule, so a new one only counts for

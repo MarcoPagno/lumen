@@ -8,6 +8,7 @@ import RoutineItemForm from "components/today/RoutineItemForm.jsx";
 import FormError from "components/FormError.jsx";
 import routineService from "services/routineService.js";
 import { parseApiError } from "utils/api.js";
+import seasonModel from "models/season.js";
 import templates from "models/routine-templates.json";
 import { fetchAPI } from "utils/fetcher.js";
 import { WEEKDAY_NAMES, formatShortDate } from "utils/dates.js";
@@ -157,6 +158,8 @@ function EditableItem({ item, onChange }) {
 
 function describeItem(item) {
   return [
+    item.season &&
+      `${seasonModel.getName(item.season)}, até ${formatShortDate(item.end_date)}`,
     item.due_date
       ? formatShortDate(item.due_date)
       : item.weekdays.length === 7

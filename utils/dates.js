@@ -27,3 +27,14 @@ export function formatShortDate(dateOnlyString) {
 export function pluralize(count, singular, plural) {
   return `${count} ${count === 1 ? singular : plural}`;
 }
+
+export function describeWeekdays(weekdays) {
+  if (!weekdays || weekdays.length === 7) return "Todos os dias";
+  if (weekdays.join() === "1,2,3,4,5,6") return "De segunda a sábado";
+  if (weekdays.join() === "1,2,3,4,5") return "De segunda a sexta";
+  if (weekdays.length === 1) {
+    const [day] = weekdays;
+    return `${[0, 6].includes(day) ? "Todo" : "Toda"} ${WEEKDAY_NAMES[day]}`;
+  }
+  return weekdays.map((day) => WEEKDAY_NAMES[day]).join(", ");
+}

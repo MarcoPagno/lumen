@@ -12,6 +12,7 @@ import LiturgicalHero from "components/today/LiturgicalHero.jsx";
 import PenanceCard from "components/today/PenanceCard.jsx";
 import ForgottenYesterday from "components/today/ForgottenYesterday.jsx";
 import QuickReading from "components/today/QuickReading.jsx";
+import SeasonCard from "components/today/SeasonCard.jsx";
 import WeekRecord from "components/today/WeekRecord.jsx";
 import WeeklyFocus from "components/today/WeeklyFocus.jsx";
 import { useToday } from "hooks/useToday.js";
@@ -31,6 +32,9 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-4">
       <LiturgicalHero day={day} />
+      {user?.features?.includes("read:routine:self") && (
+        <SeasonCard date={today.date} />
+      )}
       {user?.features?.includes("read:reading") && <QuickReading />}
       {user?.features?.includes("read:routine:self") ? (
         <Routine user={user} today={today} day={day} />

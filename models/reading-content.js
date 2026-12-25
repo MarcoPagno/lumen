@@ -21,7 +21,10 @@ const LIVE_FETCHERS = {
       return vatican.extractCatechismUnits(pageHtml)[unitIndex]?.html ?? null;
     }
 
-    return vatican.extractDocumentHtml(pageHtml);
+    const documentHtml = vatican.extractDocumentHtml(pageHtml);
+    return reading.sections
+      ? vatican.extractSections(documentHtml, reading.sections)
+      : documentHtml;
   },
   permanencia: async (reading) => {
     const pageHtml = await permanencia.fetchPage(reading.url, LIVE_OPTIONS);

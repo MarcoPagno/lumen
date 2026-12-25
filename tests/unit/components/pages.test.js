@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { SWRConfig } from "swr";
 import CalendarioPage from "pages/calendario/index.js";
 import Home from "pages/index.js";
+import TemposPage from "pages/tempos/index.js";
 import { useToday } from "hooks/useToday.js";
 import { useUser } from "hooks/useUser.js";
 import { translateApiMessage } from "utils/api.js";
@@ -110,6 +111,33 @@ describe("Home", () => {
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
   });
 
+  test("invites to choose an offering days before Lent, then shows it", () => {
+    const items = "/api/v1/routine/items";
+    const before = renderHome({
+      user,
+      date: "2027-02-03",
+      fallback: { [items]: [] },
+    });
+    expect(before).toContain("Começa em 7 dias");
+    expect(before).toContain('href="/tempos"');
+
+    const chosen = { id: "s", title: "Ficar sem doces", season: "lent-2027" };
+    const during = renderHome({
+      user,
+      date: "2027-02-20",
+      fallback: { [items]: [chosen] },
+    });
+    expect(during).toContain("Faltam 36 dias para a Páscoa");
+    expect(during).toContain("Ficar sem doces");
+
+    const outside = renderHome({
+      user,
+      date: "2026-12-25",
+      fallback: { [items]: [] },
+    });
+    expect(outside).not.toContain("Quaresma");
+  });
+
   test("holds the penances back on a light day", () => {
     const html = renderHome({
       user,
@@ -143,6 +171,34 @@ test("the calendar starts at today, even on an ordinary day", () => {
   expect(html).toContain("(hoje)");
   expect(html).toContain("Ver dias anteriores");
   expect(html).not.toContain("Imaculada Conceição");
+});
+
+test("the seasons page offers the catalogue and one reading", () => {
+  useToday.mockReturnValue({ date: "2026-12-25", hour: 9 });
+  const html = renderToStaticMarkup(
+    <SWRConfig
+      value={{
+        fallback: {
+          "/api/v1/routine/items": [
+            {
+              id: "1",
+              title: "Ficar sem refrigerante",
+              template_slug: "lent-2027:sem-refrigerante",
+              season: "lent-2027",
+            },
+            { id: "2", title: "Terço", template_slug: "terco", season: null },
+          ],
+        },
+      }}
+    >
+      <TemposPage />
+    </SWRConfig>,
+  );
+  expect(html).toContain("De 10 de fevereiro a 27 de março");
+  expect(html.match(/aria-checked="true"/g)).toHaveLength(1);
+  expect(html).toContain("Já está na sua rotina");
+  expect(html).toContain("Escrever minha penitência");
+  expect(html).toContain("São Marcos e São João");
 });
 
 test("API errors never reach the screen in English", () => {

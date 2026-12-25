@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { ChevronDown, Moon, Settings, Sun } from "lucide-react";
 import { cn } from "#lib/utils";
+import { useToday } from "hooks/useToday.js";
 import { useUser } from "hooks/useUser.js";
 import {
   ADMIN_PAGES,
@@ -9,6 +10,7 @@ import {
   getSections,
   isInSection,
 } from "utils/navigation.js";
+import { describeCountdown, getHighlightedSeason } from "utils/seasons.js";
 
 const ROW =
   "flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left text-base transition-colors hover:bg-muted";
@@ -17,6 +19,8 @@ const CURRENT_ROW = "bg-primary/10 font-medium text-primary";
 export default function NavMenu({ isDark, onToggleDark, onNavigate }) {
   const { pathname } = useRouter();
   const { user } = useUser();
+  const today = useToday();
+  const season = today && getHighlightedSeason(today.date);
   const adminPages = filterPages(ADMIN_PAGES, user);
 
   return (
@@ -27,6 +31,7 @@ export default function NavMenu({ isDark, onToggleDark, onNavigate }) {
       >
         {getSections(user).map((section) => {
           const isCurrent = isInSection(section, pathname);
+          const isHighlighted = section.key === "season" && Boolean(season);
           const Icon = section.icon;
           return (
             <Link
@@ -34,14 +39,24 @@ export default function NavMenu({ isDark, onToggleDark, onNavigate }) {
               href={section.pages[0].href}
               onClick={onNavigate}
               aria-current={isCurrent ? "true" : undefined}
-              className={cn(ROW, isCurrent && CURRENT_ROW)}
+              data-liturgical={isHighlighted ? "violet" : undefined}
+              className={cn(
+                ROW,
+                isCurrent && CURRENT_ROW,
+                isHighlighted &&
+                  "bg-liturgical-soft font-medium text-liturgical ring-1 ring-liturgical/40",
+              )}
             >
               <Icon aria-hidden="true" className="size-5 shrink-0" />
               <span>
-                <span className="block">{section.label}</span>
+                <span className="block">
+                  {isHighlighted ? season.name : section.label}
+                </span>
                 {section.hint && (
                   <span className="block text-sm font-normal text-muted-foreground">
-                    {section.hint}
+                    {isHighlighted
+                      ? describeCountdown(season, today.date)
+                      : section.hint}
                   </span>
                 )}
               </span>

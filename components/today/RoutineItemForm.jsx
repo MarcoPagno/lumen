@@ -14,7 +14,8 @@ const PERIOD_OPTIONS = [
   { value: "anytime", label: "Qualquer hora" },
 ];
 
-export default function RoutineItemForm({ item, onSaved, onCancel }) {
+export default function RoutineItemForm({ item, season, onSaved, onCancel }) {
+  const isAlwaysWeekly = Boolean(season || item?.season || item?.auto_source);
   const id = useId();
   const [values, setValues] = useState({
     title: item?.title ?? "",
@@ -54,7 +55,7 @@ export default function RoutineItemForm({ item, onSaved, onCancel }) {
     try {
       const response = item
         ? await routineService.updateItem(item.id, body)
-        : await routineService.createItem(body);
+        : await routineService.createItem({ ...body, season: season?.key });
       if (response.ok) onSaved();
       else setError(await parseApiError(response));
     } finally {
@@ -106,7 +107,7 @@ export default function RoutineItemForm({ item, onSaved, onCancel }) {
 
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-medium">Dias</legend>
-        {!item?.auto_source && (
+        {!isAlwaysWeekly && (
           <div className="flex flex-wrap gap-2">
             <Button
               type="button"
