@@ -1,9 +1,9 @@
 {
   "name": "Lumen",
   "short_name": "Lumen",
-  "description": "Leituras rápidas, meditação e estudo.",
+  "description": "Sua rotina católica do dia: oração, leitura e estudo.",
   "lang": "pt-BR",
-  "start_url": "/leituras",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#1c1917",

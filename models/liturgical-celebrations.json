@@ -1,0 +1,1334 @@
+[
+  {
+    "date": "01-01",
+    "rank": "solemnity",
+    "color": "white",
+    "name": "Santa Maria, Mãe de Deus"
+  },
+  {
+    "date": "01-02",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santos Basílio Magno e Gregório de Nazianzo, bispos e doutores da Igreja"
+  },
+  {
+    "date": "01-03",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santíssimo Nome de Jesus"
+  },
+  {
+    "date": "01-07",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Raimundo de Peñafort, presbítero"
+  },
+  {
+    "date": "01-13",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santo Hilário, bispo e doutor da Igreja"
+  },
+  {
+    "date": "01-17",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santo Antão, abade"
+  },
+  {
+    "date": "01-20",
+    "rank": "optional",
+    "color": "red",
+    "name": "São Fabião, papa e mártir"
+  },
+  {
+    "date": "01-20",
+    "rank": "optional",
+    "color": "red",
+    "name": "São Sebastião, mártir"
+  },
+  {
+    "date": "01-21",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santa Inês, virgem e mártir"
+  },
+  {
+    "date": "01-22",
+    "rank": "optional",
+    "color": "red",
+    "name": "São Vicente, diácono e mártir"
+  },
+  {
+    "date": "01-24",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Francisco de Sales, bispo e doutor da Igreja"
+  },
+  {
+    "date": "01-25",
+    "rank": "feast",
+    "color": "white",
+    "name": "Conversão de São Paulo, apóstolo"
+  },
+  {
+    "date": "01-26",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santos Timóteo e Tito, bispos"
+  },
+  {
+    "date": "01-27",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Ângela Merici, virgem"
+  },
+  {
+    "date": "01-28",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Tomás de Aquino, presbítero e doutor da Igreja"
+  },
+  {
+    "date": "01-31",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São João Bosco, presbítero"
+  },
+  {
+    "date": "02-02",
+    "rank": "feast",
+    "color": "white",
+    "name": "Apresentação do Senhor"
+  },
+  {
+    "date": "02-03",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santo Anscário, bispo"
+  },
+  {
+    "date": "02-03",
+    "rank": "optional",
+    "color": "red",
+    "name": "São Brás, bispo e mártir"
+  },
+  {
+    "date": "02-05",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santa Águeda, virgem e mártir"
+  },
+  {
+    "date": "02-06",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santos Paulo Miki e Companheiros, mártires"
+  },
+  {
+    "date": "02-08",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Josefina Bakhita, virgem"
+  },
+  {
+    "date": "02-08",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Jerônimo Emiliano"
+  },
+  {
+    "date": "02-10",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santa Escolástica, virgem"
+  },
+  {
+    "date": "02-11",
+    "rank": "optional",
+    "color": "white",
+    "name": "Nossa Senhora de Lourdes"
+  },
+  {
+    "date": "02-14",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santos Cirilo, monge, e Metódio, bispo"
+  },
+  {
+    "date": "02-17",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santos Sete Fundadores da Ordem dos Servitas"
+  },
+  {
+    "date": "02-21",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Pedro Damião, bispo e doutor da Igreja"
+  },
+  {
+    "date": "02-22",
+    "rank": "feast",
+    "color": "white",
+    "name": "Cátedra de São Pedro"
+  },
+  {
+    "date": "02-23",
+    "rank": "memorial",
+    "color": "red",
+    "name": "São Policarpo, bispo e mártir"
+  },
+  {
+    "date": "02-27",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Gregório de Narek, abade e doutor da Igreja"
+  },
+  {
+    "date": "03-04",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Casimiro"
+  },
+  {
+    "date": "03-07",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santas Perpétua e Felicidade, mártires"
+  },
+  {
+    "date": "03-08",
+    "rank": "optional",
+    "color": "white",
+    "name": "São João de Deus, religioso"
+  },
+  {
+    "date": "03-09",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Francisca Romana, religiosa"
+  },
+  {
+    "date": "03-17",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Patrício, bispo"
+  },
+  {
+    "date": "03-18",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Cirilo de Jerusalém, bispo e doutor da Igreja"
+  },
+  {
+    "date": "03-23",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Turíbio de Mongrovejo, bispo"
+  },
+  {
+    "date": "04-04",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santo Isidoro, bispo e doutor da Igreja"
+  },
+  {
+    "date": "04-05",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Vicente Ferrer, presbítero"
+  },
+  {
+    "date": "04-07",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São João Batista de La Salle, presbítero"
+  },
+  {
+    "date": "04-11",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santo Estanislau, bispo e mártir"
+  },
+  {
+    "date": "04-13",
+    "rank": "optional",
+    "color": "red",
+    "name": "São Martinho I, papa e mártir"
+  },
+  {
+    "date": "04-21",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santo Anselmo, bispo e doutor da Igreja"
+  },
+  {
+    "date": "04-23",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santo Adalberto, bispo e mártir"
+  },
+  {
+    "date": "04-23",
+    "rank": "optional",
+    "color": "red",
+    "name": "São Jorge, mártir"
+  },
+  {
+    "date": "04-24",
+    "rank": "optional",
+    "color": "red",
+    "name": "São Fiel de Sigmaringa, presbítero e mártir"
+  },
+  {
+    "date": "04-25",
+    "rank": "feast",
+    "color": "red",
+    "name": "São Marcos, evangelista"
+  },
+  {
+    "date": "04-28",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Luís Maria Grignion de Montfort, presbítero"
+  },
+  {
+    "date": "04-28",
+    "rank": "optional",
+    "color": "red",
+    "name": "São Pedro Chanel, presbítero e mártir"
+  },
+  {
+    "date": "04-29",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santa Catarina de Sena, virgem e doutora da Igreja"
+  },
+  {
+    "date": "04-30",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Pio V, papa"
+  },
+  {
+    "date": "05-01",
+    "rank": "optional",
+    "color": "white",
+    "name": "São José Operário"
+  },
+  {
+    "date": "05-02",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santo Atanásio, bispo e doutor da Igreja"
+  },
+  {
+    "date": "05-03",
+    "rank": "feast",
+    "color": "red",
+    "name": "Santos Filipe e Tiago, apóstolos"
+  },
+  {
+    "date": "05-10",
+    "rank": "optional",
+    "color": "white",
+    "name": "São João de Ávila, presbítero e doutor da Igreja"
+  },
+  {
+    "date": "05-12",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santos Nereu e Aquileu, mártires"
+  },
+  {
+    "date": "05-12",
+    "rank": "optional",
+    "color": "red",
+    "name": "São Pancrácio, mártir"
+  },
+  {
+    "date": "05-13",
+    "rank": "optional",
+    "color": "white",
+    "name": "Nossa Senhora de Fátima"
+  },
+  {
+    "date": "05-14",
+    "rank": "feast",
+    "color": "red",
+    "name": "São Matias, apóstolo"
+  },
+  {
+    "date": "05-18",
+    "rank": "optional",
+    "color": "red",
+    "name": "São João I, papa e mártir"
+  },
+  {
+    "date": "05-20",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Bernardino de Sena, presbítero"
+  },
+  {
+    "date": "05-21",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santos Cristóvão de Magalhães, presbítero, e Companheiros, mártires"
+  },
+  {
+    "date": "05-22",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Rita de Cássia, religiosa"
+  },
+  {
+    "date": "05-25",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Maria Madalena de Pazzi, virgem"
+  },
+  {
+    "date": "05-25",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Beda Venerável, presbítero e doutor da Igreja"
+  },
+  {
+    "date": "05-25",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Gregório VII, papa"
+  },
+  {
+    "date": "05-26",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Filipe Néri, presbítero"
+  },
+  {
+    "date": "05-27",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santo Agostinho de Cantuária, bispo"
+  },
+  {
+    "date": "05-29",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Paulo VI, papa"
+  },
+  {
+    "date": "05-31",
+    "rank": "feast",
+    "color": "white",
+    "name": "Visitação de Nossa Senhora"
+  },
+  {
+    "date": "06-01",
+    "rank": "memorial",
+    "color": "red",
+    "name": "São Justino, mártir"
+  },
+  {
+    "date": "06-02",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santos Marcelino e Pedro, mártires"
+  },
+  {
+    "date": "06-03",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santos Carlos Lwanga e Companheiros, mártires"
+  },
+  {
+    "date": "06-05",
+    "rank": "memorial",
+    "color": "red",
+    "name": "São Bonifácio, bispo e mártir"
+  },
+  {
+    "date": "06-06",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Norberto, bispo"
+  },
+  {
+    "date": "06-08",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santo Efrém, diácono e doutor da Igreja"
+  },
+  {
+    "date": "06-09",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São José de Anchieta, presbítero"
+  },
+  {
+    "date": "06-11",
+    "rank": "memorial",
+    "color": "red",
+    "name": "São Barnabé, apóstolo"
+  },
+  {
+    "date": "06-13",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santo Antônio de Pádua, presbítero e doutor da Igreja"
+  },
+  {
+    "date": "06-19",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Romualdo, abade"
+  },
+  {
+    "date": "06-21",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Luís Gonzaga, religioso"
+  },
+  {
+    "date": "06-22",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santos João Fisher, bispo, e Tomás More, mártires"
+  },
+  {
+    "date": "06-22",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Paulino de Nola, bispo"
+  },
+  {
+    "date": "06-27",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Cirilo de Alexandria, bispo e doutor da Igreja"
+  },
+  {
+    "date": "06-28",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santo Ireneu, bispo, mártir e doutor da Igreja"
+  },
+  {
+    "date": "06-30",
+    "rank": "optional",
+    "color": "red",
+    "name": "Primeiros Santos Mártires da Igreja de Roma"
+  },
+  {
+    "date": "07-03",
+    "rank": "feast",
+    "color": "red",
+    "name": "São Tomé, apóstolo"
+  },
+  {
+    "date": "07-04",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Isabel de Portugal"
+  },
+  {
+    "date": "07-05",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santo Antônio Maria Zaccaria, presbítero"
+  },
+  {
+    "date": "07-06",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santa Maria Goretti, virgem e mártir"
+  },
+  {
+    "date": "07-08",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santos Agostinho Zao Rong, presbítero, e Companheiros, mártires"
+  },
+  {
+    "date": "07-09",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santa Paulina do Coração Agonizante de Jesus, virgem"
+  },
+  {
+    "date": "07-11",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Bento, abade"
+  },
+  {
+    "date": "07-13",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santo Henrique"
+  },
+  {
+    "date": "07-14",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Camilo de Lellis, presbítero"
+  },
+  {
+    "date": "07-15",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Boaventura, bispo e doutor da Igreja"
+  },
+  {
+    "date": "07-16",
+    "rank": "feast",
+    "color": "white",
+    "name": "Nossa Senhora do Carmo"
+  },
+  {
+    "date": "07-17",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Beatos Inácio de Azevedo, presbítero, e Companheiros, mártires"
+  },
+  {
+    "date": "07-20",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santo Apolinário, bispo e mártir"
+  },
+  {
+    "date": "07-21",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Lourenço de Brindes, presbítero e doutor da Igreja"
+  },
+  {
+    "date": "07-22",
+    "rank": "feast",
+    "color": "white",
+    "name": "Santa Maria Madalena"
+  },
+  {
+    "date": "07-23",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Brígida, religiosa"
+  },
+  {
+    "date": "07-24",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Charbel Makhluf, presbítero"
+  },
+  {
+    "date": "07-25",
+    "rank": "feast",
+    "color": "red",
+    "name": "São Tiago, apóstolo"
+  },
+  {
+    "date": "07-26",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santos Joaquim e Ana, pais de Nossa Senhora"
+  },
+  {
+    "date": "07-29",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santos Marta, Maria e Lázaro"
+  },
+  {
+    "date": "07-30",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Pedro Crisólogo, bispo e doutor da Igreja"
+  },
+  {
+    "date": "07-31",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santo Inácio de Loyola, presbítero"
+  },
+  {
+    "date": "08-01",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santo Afonso de Ligório, bispo e doutor da Igreja"
+  },
+  {
+    "date": "08-02",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santo Eusébio de Vercelas, bispo"
+  },
+  {
+    "date": "08-02",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Pedro Juliano Eymard, presbítero"
+  },
+  {
+    "date": "08-04",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São João Maria Vianney, presbítero"
+  },
+  {
+    "date": "08-05",
+    "rank": "optional",
+    "color": "white",
+    "name": "Dedicação da Basílica de Santa Maria Maior"
+  },
+  {
+    "date": "08-06",
+    "rank": "feast",
+    "color": "white",
+    "name": "Transfiguração do Senhor"
+  },
+  {
+    "date": "08-07",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santos Sixto II, papa, e Companheiros, mártires"
+  },
+  {
+    "date": "08-07",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Caetano, presbítero"
+  },
+  {
+    "date": "08-08",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Domingos, presbítero"
+  },
+  {
+    "date": "08-09",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santa Teresa Benedita da Cruz, virgem e mártir"
+  },
+  {
+    "date": "08-10",
+    "rank": "feast",
+    "color": "red",
+    "name": "São Lourenço, diácono e mártir"
+  },
+  {
+    "date": "08-11",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santa Clara, virgem"
+  },
+  {
+    "date": "08-12",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Joana Francisca de Chantal, religiosa"
+  },
+  {
+    "date": "08-12",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santos Ponciano, papa, e Hipólito, presbítero, mártires"
+  },
+  {
+    "date": "08-13",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santa Dulce dos Pobres, virgem"
+  },
+  {
+    "date": "08-14",
+    "rank": "memorial",
+    "color": "red",
+    "name": "São Maximiliano Maria Kolbe, presbítero e mártir"
+  },
+  {
+    "date": "08-16",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santo Estêvão da Hungria"
+  },
+  {
+    "date": "08-19",
+    "rank": "optional",
+    "color": "white",
+    "name": "São João Eudes, presbítero"
+  },
+  {
+    "date": "08-20",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Bernardo, abade e doutor da Igreja"
+  },
+  {
+    "date": "08-21",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Pio X, papa"
+  },
+  {
+    "date": "08-22",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Nossa Senhora Rainha"
+  },
+  {
+    "date": "08-23",
+    "rank": "feast",
+    "color": "white",
+    "name": "Santa Rosa de Lima, virgem"
+  },
+  {
+    "date": "08-24",
+    "rank": "feast",
+    "color": "red",
+    "name": "São Bartolomeu, apóstolo"
+  },
+  {
+    "date": "08-25",
+    "rank": "optional",
+    "color": "white",
+    "name": "São José de Calasanz, presbítero"
+  },
+  {
+    "date": "08-25",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Luís de França"
+  },
+  {
+    "date": "08-27",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santa Mônica"
+  },
+  {
+    "date": "08-28",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santo Agostinho, bispo e doutor da Igreja"
+  },
+  {
+    "date": "08-29",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Martírio de São João Batista"
+  },
+  {
+    "date": "09-03",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Gregório Magno, papa e doutor da Igreja"
+  },
+  {
+    "date": "09-05",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Teresa de Calcutá, virgem"
+  },
+  {
+    "date": "09-08",
+    "rank": "feast",
+    "color": "white",
+    "name": "Natividade de Nossa Senhora"
+  },
+  {
+    "date": "09-09",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Pedro Claver, presbítero"
+  },
+  {
+    "date": "09-12",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santíssimo Nome de Maria"
+  },
+  {
+    "date": "09-13",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São João Crisóstomo, bispo e doutor da Igreja"
+  },
+  {
+    "date": "09-14",
+    "rank": "feast",
+    "color": "red",
+    "name": "Exaltação da Santa Cruz"
+  },
+  {
+    "date": "09-15",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Nossa Senhora das Dores"
+  },
+  {
+    "date": "09-16",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santos Cornélio, papa, e Cipriano, bispo, mártires"
+  },
+  {
+    "date": "09-17",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Hildegarda de Bingen, virgem e doutora da Igreja"
+  },
+  {
+    "date": "09-17",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Roberto Belarmino, bispo e doutor da Igreja"
+  },
+  {
+    "date": "09-19",
+    "rank": "optional",
+    "color": "red",
+    "name": "São Januário, bispo e mártir"
+  },
+  {
+    "date": "09-20",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santos André Kim Taegon, presbítero, Paulo Chong Hasang e Companheiros, mártires"
+  },
+  {
+    "date": "09-21",
+    "rank": "feast",
+    "color": "red",
+    "name": "São Mateus, apóstolo e evangelista"
+  },
+  {
+    "date": "09-23",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Pio de Pietrelcina, presbítero"
+  },
+  {
+    "date": "09-26",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santos Cosme e Damião, mártires"
+  },
+  {
+    "date": "09-27",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Vicente de Paulo, presbítero"
+  },
+  {
+    "date": "09-28",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santos Lourenço Ruiz e Companheiros, mártires"
+  },
+  {
+    "date": "09-28",
+    "rank": "optional",
+    "color": "red",
+    "name": "São Venceslau, mártir"
+  },
+  {
+    "date": "09-29",
+    "rank": "feast",
+    "color": "white",
+    "name": "Santos Miguel, Gabriel e Rafael, Arcanjos"
+  },
+  {
+    "date": "09-30",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Jerônimo, presbítero e doutor da Igreja"
+  },
+  {
+    "date": "10-01",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santa Teresa do Menino Jesus, virgem e doutora da Igreja"
+  },
+  {
+    "date": "10-02",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santos Anjos da Guarda"
+  },
+  {
+    "date": "10-03",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santos André de Soveral, Ambrósio Francisco Ferro, presbíteros, e Companheiros, mártires"
+  },
+  {
+    "date": "10-04",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Francisco de Assis, religioso"
+  },
+  {
+    "date": "10-05",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Benedito, religioso"
+  },
+  {
+    "date": "10-06",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Faustina Kowalska, virgem"
+  },
+  {
+    "date": "10-06",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Bruno, presbítero"
+  },
+  {
+    "date": "10-07",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Nossa Senhora do Rosário"
+  },
+  {
+    "date": "10-09",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santos Dionísio, bispo, e Companheiros, mártires"
+  },
+  {
+    "date": "10-09",
+    "rank": "optional",
+    "color": "white",
+    "name": "São João Henry Newman, presbítero e doutor da Igreja"
+  },
+  {
+    "date": "10-09",
+    "rank": "optional",
+    "color": "white",
+    "name": "São João Leonardo, presbítero"
+  },
+  {
+    "date": "10-11",
+    "rank": "optional",
+    "color": "white",
+    "name": "São João XXIII, papa"
+  },
+  {
+    "date": "10-12",
+    "rank": "solemnity",
+    "color": "white",
+    "name": "Nossa Senhora da Conceição Aparecida"
+  },
+  {
+    "date": "10-14",
+    "rank": "optional",
+    "color": "red",
+    "name": "São Calixto I, papa e mártir"
+  },
+  {
+    "date": "10-15",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santa Teresa de Jesus, virgem e doutora da Igreja"
+  },
+  {
+    "date": "10-16",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Edwiges, religiosa"
+  },
+  {
+    "date": "10-16",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Margarida Maria Alacoque, virgem"
+  },
+  {
+    "date": "10-17",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santo Inácio de Antioquia, bispo e mártir"
+  },
+  {
+    "date": "10-18",
+    "rank": "feast",
+    "color": "red",
+    "name": "São Lucas, evangelista"
+  },
+  {
+    "date": "10-19",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santos João de Brébeuf, Isaac Jogues, presbíteros, e Companheiros, mártires"
+  },
+  {
+    "date": "10-19",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Paulo da Cruz, presbítero"
+  },
+  {
+    "date": "10-19",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Pedro de Alcântara, presbítero"
+  },
+  {
+    "date": "10-22",
+    "rank": "optional",
+    "color": "white",
+    "name": "São João Paulo II, papa"
+  },
+  {
+    "date": "10-23",
+    "rank": "optional",
+    "color": "white",
+    "name": "São João de Capistrano, presbítero"
+  },
+  {
+    "date": "10-24",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santo Antônio Maria Claret, bispo"
+  },
+  {
+    "date": "10-25",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santo Antônio de Sant’Ana Galvão, presbítero"
+  },
+  {
+    "date": "10-28",
+    "rank": "feast",
+    "color": "red",
+    "name": "Santos Simão e Judas Tadeu, apóstolos"
+  },
+  {
+    "date": "11-03",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Martinho de Lima, religioso"
+  },
+  {
+    "date": "11-04",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Carlos Borromeu, bispo"
+  },
+  {
+    "date": "11-09",
+    "rank": "feast",
+    "color": "white",
+    "name": "Dedicação da Basílica de Latrão"
+  },
+  {
+    "date": "11-10",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Leão Magno, papa e doutor da Igreja"
+  },
+  {
+    "date": "11-11",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Martinho de Tours, bispo"
+  },
+  {
+    "date": "11-12",
+    "rank": "memorial",
+    "color": "red",
+    "name": "São Josafá, bispo e mártir"
+  },
+  {
+    "date": "11-15",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santo Alberto Magno, bispo e doutor da Igreja"
+  },
+  {
+    "date": "11-16",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Gertrudes, virgem"
+  },
+  {
+    "date": "11-16",
+    "rank": "optional",
+    "color": "white",
+    "name": "Santa Margarida da Escócia"
+  },
+  {
+    "date": "11-17",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santa Isabel da Hungria, religiosa"
+  },
+  {
+    "date": "11-18",
+    "rank": "optional",
+    "color": "white",
+    "name": "Dedicação das Basílicas dos Santos Pedro e Paulo, apóstolos"
+  },
+  {
+    "date": "11-19",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santos Roque González, Afonso Rodríguez e João del Castillo, presbíteros e mártires"
+  },
+  {
+    "date": "11-21",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Apresentação de Nossa Senhora"
+  },
+  {
+    "date": "11-22",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santa Cecília, virgem e mártir"
+  },
+  {
+    "date": "11-23",
+    "rank": "optional",
+    "color": "red",
+    "name": "São Clemente I, papa e mártir"
+  },
+  {
+    "date": "11-23",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Columbano, abade"
+  },
+  {
+    "date": "11-24",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santos André Dũng Lạc, presbítero, e Companheiros, mártires"
+  },
+  {
+    "date": "11-25",
+    "rank": "optional",
+    "color": "red",
+    "name": "Santa Catarina de Alexandria, virgem e mártir"
+  },
+  {
+    "date": "11-30",
+    "rank": "feast",
+    "color": "red",
+    "name": "Santo André, apóstolo"
+  },
+  {
+    "date": "12-03",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São Francisco Xavier, presbítero"
+  },
+  {
+    "date": "12-04",
+    "rank": "optional",
+    "color": "white",
+    "name": "São João Damasceno, presbítero e doutor da Igreja"
+  },
+  {
+    "date": "12-06",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Nicolau, bispo"
+  },
+  {
+    "date": "12-07",
+    "rank": "memorial",
+    "color": "white",
+    "name": "Santo Ambrósio, bispo e doutor da Igreja"
+  },
+  {
+    "date": "12-08",
+    "rank": "solemnity",
+    "color": "white",
+    "name": "Imaculada Conceição de Nossa Senhora"
+  },
+  {
+    "date": "12-09",
+    "rank": "optional",
+    "color": "white",
+    "name": "São João Diego"
+  },
+  {
+    "date": "12-10",
+    "rank": "optional",
+    "color": "white",
+    "name": "Nossa Senhora de Loreto"
+  },
+  {
+    "date": "12-11",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Dâmaso I, papa"
+  },
+  {
+    "date": "12-12",
+    "rank": "feast",
+    "color": "white",
+    "name": "Nossa Senhora de Guadalupe"
+  },
+  {
+    "date": "12-13",
+    "rank": "memorial",
+    "color": "red",
+    "name": "Santa Luzia, virgem e mártir"
+  },
+  {
+    "date": "12-14",
+    "rank": "memorial",
+    "color": "white",
+    "name": "São João da Cruz, presbítero e doutor da Igreja"
+  },
+  {
+    "date": "12-21",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Pedro Canísio, presbítero e doutor da Igreja"
+  },
+  {
+    "date": "12-23",
+    "rank": "optional",
+    "color": "white",
+    "name": "São João de Kęty, presbítero"
+  },
+  {
+    "date": "12-26",
+    "rank": "feast",
+    "color": "red",
+    "name": "Santo Estêvão, primeiro mártir"
+  },
+  {
+    "date": "12-27",
+    "rank": "feast",
+    "color": "white",
+    "name": "São João, apóstolo e evangelista"
+  },
+  {
+    "date": "12-28",
+    "rank": "feast",
+    "color": "red",
+    "name": "Santos Inocentes, mártires"
+  },
+  {
+    "date": "12-29",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Tomás Becket, bispo e mártir"
+  },
+  {
+    "date": "12-31",
+    "rank": "optional",
+    "color": "white",
+    "name": "São Silvestre I, papa"
+  }
+]

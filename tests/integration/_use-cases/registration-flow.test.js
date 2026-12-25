@@ -97,6 +97,13 @@ describe("Use case: Registration Flow (successful path)", () => {
       "create:book",
       "read:book:self",
       "update:book:self",
+      "create:reading_goal",
+      "read:reading_goal:self",
+      "update:reading_goal:self",
+      "read:penance:self",
+      "update:penance:self",
+      "read:routine:self",
+      "update:routine:self",
     ]);
   });
 
@@ -172,6 +179,13 @@ describe("Use case: Registration Flow (successful path)", () => {
       "create:book",
       "read:book:self",
       "update:book:self",
+      "create:reading_goal",
+      "read:reading_goal:self",
+      "update:reading_goal:self",
+      "read:penance:self",
+      "update:penance:self",
+      "read:routine:self",
+      "update:routine:self",
     ]);
   });
 

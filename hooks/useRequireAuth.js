@@ -4,7 +4,7 @@ import { useUser } from "hooks/useUser";
 
 export function useRequireAuth(isPublic, redirectIfAuthenticated) {
   const router = useRouter();
-  const { user, isLoading, fetchUser, clearUser } = useUser();
+  const { user, isLoading, fetchUser } = useUser();
 
   useEffect(() => {
     if (isLoading) return;
@@ -21,11 +21,14 @@ export function useRequireAuth(isPublic, redirectIfAuthenticated) {
       return;
     }
 
-    if (!isPublic && isLoggedIn) {
-      fetchUser().catch(() => {
-        clearUser();
-        router.push("/login");
-      });
+    if (isLoggedIn) {
+      fetchUser()
+        .then((currentUser) => {
+          if (!currentUser && !isPublic) router.push("/login");
+        })
+        .catch(() => {
+          // Offline: keep the cached user instead of logging out.
+        });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.pathname, isLoading, isPublic]);

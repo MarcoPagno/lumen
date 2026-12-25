@@ -1,0 +1,115 @@
+[
+  {
+    "slug": "oferecimento",
+    "title": "Oferecimento do dia",
+    "cue": "Assim que levantar",
+    "period": "morning",
+    "link": "/oracoes#oferecimento",
+    "is_essential": true,
+    "is_default": true
+  },
+  {
+    "slug": "meditacao",
+    "title": "Meditação: Falar com Deus",
+    "cue": "Antes de abrir o celular para outra coisa",
+    "period": "morning",
+    "link": "/falar-com-deus",
+    "is_default": true
+  },
+  {
+    "slug": "evangelho",
+    "title": "Evangelho do dia",
+    "cue": "Com o café da manhã",
+    "period": "morning"
+  },
+  {
+    "slug": "angelus",
+    "title": "Angelus",
+    "cue": "Ao meio-dia, antes do almoço",
+    "period": "afternoon",
+    "link": "/oracoes#angelus",
+    "is_default": true
+  },
+  {
+    "slug": "visita",
+    "title": "Visita ao Santíssimo",
+    "period": "afternoon"
+  },
+  {
+    "slug": "terco",
+    "title": "Terço",
+    "cue": "No caminho de volta para casa",
+    "period": "anytime",
+    "link": "/oracoes#terco",
+    "is_default": true
+  },
+  {
+    "slug": "leitura",
+    "title": "Meta de leitura do dia",
+    "period": "anytime",
+    "link": "/metas",
+    "auto_source": "reading_goal",
+    "is_default": true
+  },
+  {
+    "slug": "revisoes",
+    "title": "Revisões de estudo",
+    "period": "anytime",
+    "link": "/",
+    "auto_source": "study_review",
+    "is_default": true
+  },
+  {
+    "slug": "leitura-rapida",
+    "title": "Uma leitura rápida",
+    "period": "anytime",
+    "link": "/leituras",
+    "auto_source": "quick_reading"
+  },
+  {
+    "slug": "dever",
+    "title": "O trabalho mais importante do dia, bem feito",
+    "period": "anytime",
+    "weekdays": [1, 2, 3, 4, 5]
+  },
+  {
+    "slug": "missa-semana",
+    "title": "Santa Missa durante a semana",
+    "period": "anytime",
+    "weekdays": [3]
+  },
+  {
+    "slug": "caridade",
+    "title": "Um ato concreto de caridade",
+    "period": "anytime"
+  },
+  {
+    "slug": "exame",
+    "title": "Exame de consciência",
+    "cue": "Antes de deitar",
+    "period": "evening",
+    "link": "/oracoes#exame",
+    "is_essential": true,
+    "is_default": true
+  },
+  {
+    "slug": "diario",
+    "title": "Escrever no diário",
+    "period": "evening",
+    "link": "/diario",
+    "auto_source": "diary",
+    "is_default": true
+  },
+  {
+    "slug": "tres-ave-marias",
+    "title": "Três Ave-Marias antes de dormir",
+    "period": "evening"
+  },
+  {
+    "slug": "salve-rainha",
+    "title": "Salve-Rainha",
+    "period": "evening",
+    "weekdays": [6],
+    "link": "/oracoes#salve-rainha"
+  }
+]

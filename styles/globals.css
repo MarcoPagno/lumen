@@ -6,6 +6,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-liturgical: var(--liturgical);
+  --color-liturgical-soft: var(--liturgical-soft);
   --font-heading: var(--font-sans);
   --font-sans: var(--font-poppins);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -94,8 +96,8 @@
   --primary-foreground: oklch(0.12 0.03 300);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.2 0.04 300);
-  --muted-foreground: oklch(0.65 0.08 300);
+  --muted: oklch(0.28 0.04 300);
+  --muted-foreground: oklch(0.72 0.07 300);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
@@ -126,5 +128,50 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* Liturgical colours. White has no contrast on a light page, so days in white
+   are shown in gold, the colour allowed in its place. */
+[data-liturgical="green"] {
+  --liturgical: oklch(0.45 0.11 150);
+}
+[data-liturgical="violet"] {
+  --liturgical: oklch(0.42 0.17 305);
+}
+[data-liturgical="white"] {
+  --liturgical: oklch(0.52 0.11 80);
+}
+[data-liturgical="red"] {
+  --liturgical: oklch(0.5 0.19 25);
+}
+[data-liturgical="rose"] {
+  --liturgical: oklch(0.53 0.16 0);
+}
+.dark [data-liturgical="green"] {
+  --liturgical: oklch(0.78 0.13 150);
+}
+.dark [data-liturgical="violet"] {
+  --liturgical: oklch(0.78 0.12 305);
+}
+.dark [data-liturgical="white"] {
+  --liturgical: oklch(0.85 0.11 85);
+}
+.dark [data-liturgical="red"] {
+  --liturgical: oklch(0.75 0.15 25);
+}
+.dark [data-liturgical="rose"] {
+  --liturgical: oklch(0.8 0.12 0);
+}
+[data-liturgical] {
+  --liturgical-soft: color-mix(in oklab, var(--liturgical) 14%, var(--card));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

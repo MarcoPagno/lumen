@@ -8,8 +8,10 @@ import topicModel from "models/topic.js";
 import reviewModel from "models/review.js";
 import authorModel from "models/author.js";
 import readingModel from "models/reading.js";
+import readingGoalModel from "models/reading-goal.js";
 import database from "infra/database.js";
 import webserver from "infra/webserver.js";
+import localDate from "infra/date.js";
 
 const emailHttpUrl = `http://${process.env.EMAIL_HTTP_HOST}:${process.env.EMAIL_HTTP_PORT}`;
 
@@ -177,6 +179,21 @@ async function createBook(user, bookObject) {
   return result.rows[0];
 }
 
+function addDays(days) {
+  return localDate.toLocalDateOnlyString(
+    new Date(Date.now() + days * 24 * 60 * 60 * 1000),
+  );
+}
+
+async function createReadingGoal(user, goalObject) {
+  return await readingGoalModel.create(user.id, {
+    title: goalObject?.title || faker.lorem.words(3),
+    total_pages: goalObject?.total_pages ?? 100,
+    deadline_date: goalObject?.deadline_date ?? addDays(10),
+    book_id: goalObject?.book_id ?? null,
+  });
+}
+
 async function deleteAllEmails() {
   await fetch(`${emailHttpUrl}/messages`, {
     method: "DELETE",
@@ -222,6 +239,8 @@ const orchestrator = {
   createReading,
   deleteAllReadings,
   createBook,
+  addDays,
+  createReadingGoal,
 };
 
 export default orchestrator;
