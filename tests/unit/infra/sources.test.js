@@ -195,6 +195,20 @@ describe("escritas.extractPoem", () => {
   });
 });
 
+describe("vatican.extractSections", () => {
+  test("keeps the numbered paragraphs asked for, with their headings", () => {
+    const html = vatican.extractSections(
+      `<p>Introdução</p><p>1. Um.</p><p>Continua o um.</p>
+       <p>A vida eterna</p><p>2. Dois.</p><p>« Citação breve ».</p>
+       <p>Maria</p><p>3. Três.</p><p>BENEDICTUS PP. XVI</p>`,
+      [[2, 2]],
+    );
+    expect(html).toBe(
+      "<p>A vida eterna</p><p>2. Dois.</p><p>« Citação breve ».</p>",
+    );
+  });
+});
+
 describe("hablarcondios.extractMeditation", () => {
   test("extracts the title and a sanitized body", () => {
     const meditation = hablarcondios.extractMeditation(`
@@ -208,9 +222,94 @@ describe("hablarcondios.extractMeditation", () => {
       </article>`);
 
     expect(meditation.title).toBe("Meditação diária");
+    expect(meditation.day).toBeNull();
     expect(meditation.html).toBe(
       "<p>Senhor, ensina-nos a <em>rezar</em>.</p><p>Leia mais</p>",
     );
+  });
+
+  test("separates the day and the title from the text", () => {
+    const meditation = hablarcondios.extractMeditation(`
+      <article>
+        <h1>Meditação diária</h1>
+        <p class="DiaLiturgico">TEMPO DO ADVENTO. 24 DE DEZEMBRO</p>
+        <p class="Titulo">29. ESPERANDO JESUS</p>
+        <p>Texto.</p>
+      </article>`);
+    expect(meditation).toEqual({
+      day: "TEMPO DO ADVENTO. 24 DE DEZEMBRO",
+      title: "ESPERANDO JESUS",
+      html: "<p>Texto.</p>",
+    });
+  });
+
+  test("recognises the day by the date or by the weekday", () => {
+    const { isForDate } = hablarcondios;
+    expect(isForDate("NATAL. 25 DE DEZEMBRO", "2026-12-25")).toBe(true);
+    expect(isForDate("NATAL. 25 DE DEZEMBRO", "2026-12-26")).toBe(false);
+    expect(isForDate("ESTÊVÃO.26 DEDEZEMBRO", "2026-12-26")).toBe(true);
+    const lent = "QUARESMA. SEGUNDA SEMANA. SEXTA-FEIRA";
+    expect(isForDate(lent, "2027-02-26")).toBe(true);
+    expect(isForDate(lent, "2027-02-25")).toBe(false);
+    expect(isForDate("SAGRADO CORAÇÃO", "2027-06-04")).toBeNull();
+  });
+
+  describe("fetchForDate", () => {
+    const page = (day) =>
+      `<article><p class="DiaLiturgico">${day}</p><p>Texto.</p></article>`;
+
+    function mockSite({ previous, current, next }) {
+      return jest.spyOn(global, "fetch").mockImplementation(async (url) => {
+        if (url.includes("dia-anterior")) return new Response(page(previous));
+        if (url.includes("dia-seguinte")) return new Response(page(next));
+        return new Response(page(current));
+      });
+    }
+
+    afterEach(() => {
+      jest.restoreAllMocks();
+      jest.useRealTimers();
+    });
+
+    test("in the evening in Brazil, when the site has moved to tomorrow", async () => {
+      jest.useFakeTimers({ now: new Date("2026-12-25T23:30:00Z") });
+      const site = mockSite({
+        previous: "25 DE DEZEMBRO",
+        current: "26 DE DEZEMBRO",
+        next: "27 DE DEZEMBRO",
+      });
+      const meditation = await hablarcondios.fetchForDate("2026-12-25");
+      expect(meditation).toMatchObject({
+        day: "25 DE DEZEMBRO",
+        is_confirmed: true,
+      });
+      expect(site).toHaveBeenCalledTimes(1);
+    });
+
+    test("looks at the other pages when the site is a day behind", async () => {
+      jest.useFakeTimers({ now: new Date("2026-12-25T12:00:00Z") });
+      mockSite({
+        previous: "23 DE DEZEMBRO",
+        current: "24 DE DEZEMBRO",
+        next: "25 DE DEZEMBRO",
+      });
+      expect(await hablarcondios.fetchForDate("2026-12-25")).toMatchObject({
+        day: "25 DE DEZEMBRO",
+        is_confirmed: true,
+      });
+    });
+
+    test("admits when it can't find the day", async () => {
+      jest.useFakeTimers({ now: new Date("2026-12-25T12:00:00Z") });
+      mockSite({
+        previous: "20 DE DEZEMBRO",
+        current: "21 DE DEZEMBRO",
+        next: "22 DE DEZEMBRO",
+      });
+      expect(
+        (await hablarcondios.fetchForDate("2026-12-25")).is_confirmed,
+      ).toBe(false);
+    });
   });
 
   test("returns null when the page has no article", () => {

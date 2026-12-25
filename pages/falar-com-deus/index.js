@@ -1,53 +1,90 @@
-import hablarcondios from "infra/sources/hablarcondios.js";
+import useSWR from "swr";
+import MeditationProgress from "components/MeditationProgress.jsx";
+import { useToday } from "hooks/useToday.js";
+import { fetchAPI } from "utils/fetcher.js";
+import { formatDate } from "utils/dates.js";
 
-export async function getStaticProps() {
-  try {
-    const res = await fetch(hablarcondios.MEDITATION_URL);
-    if (!res.ok) {
-      throw new Error(`Unexpected status ${res.status}`);
-    }
+const SOURCE_URL = "https://hablarcondios.org/pt/meditacao-diaria/";
 
-    const meditation = hablarcondios.extractMeditation(await res.text());
-    if (!meditation) {
-      throw new Error("No meditation found in page");
-    }
+// Loaded by date in the browser, not built with the page: a stored page would
+// show the previous day to whoever opens it first.
+export default function FalarComDeusPage() {
+  const today = useToday();
+  const {
+    data: meditation,
+    error,
+    mutate,
+  } = useSWR(today ? `/api/v1/meditations/${today.date}` : null, fetchAPI, {
+    revalidateOnFocus: false,
+  });
 
-    return {
-      props: { meditation, sourceUrl: hablarcondios.MEDITATION_URL },
-      revalidate: 3600,
-    };
-  } catch (error) {
-    console.error("Falha ao carregar a meditação diária:", error);
-    return {
-      props: { meditation: null, sourceUrl: hablarcondios.MEDITATION_URL },
-      revalidate: 300,
-    };
-  }
-}
-
-export default function FalarComDeusPage({ meditation, sourceUrl }) {
-  if (!meditation) {
+  if (error && !meditation) {
     return (
-      <p className="text-muted-foreground">
-        Não foi possível carregar a meditação de hoje.{" "}
-        <a
-          href={sourceUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="underline"
+      <div role="alert" className="flex flex-col items-start gap-2">
+        <p>Não foi possível carregar a meditação de hoje.</p>
+        <button
+          type="button"
+          className="min-h-10 font-medium text-primary underline"
+          onClick={() => mutate()}
         >
-          Abrir no site original
-        </a>
-        .
-      </p>
+          Tentar de novo
+        </button>
+        <SourceLink />
+      </div>
     );
   }
 
+  if (!meditation) {
+    return <p className="text-muted-foreground">Carregando a meditação...</p>;
+  }
+
   return (
-    <article className="prose dark:prose-invert max-w-none">
-      {meditation.title && <h1>{meditation.title}</h1>}
-      <div dangerouslySetInnerHTML={{ __html: meditation.html }} />
-    </article>
+    <div className="flex flex-col gap-6">
+      <header className="flex flex-col gap-1">
+        <p className="text-sm text-muted-foreground first-letter:uppercase">
+          {formatDate(meditation.date, {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+          })}
+        </p>
+        <h1 className="font-serif text-3xl leading-tight font-semibold text-balance">
+          {meditation.title}
+        </h1>
+        {meditation.day && (
+          <p className="text-sm text-muted-foreground">{meditation.day}</p>
+        )}
+      </header>
+
+      {meditation.is_confirmed === false && (
+        <p role="status" className="rounded-2xl bg-muted px-4 py-3">
+          O site de origem parece ainda não ter publicado a meditação de hoje.
+          Esta pode ser de outro dia.
+        </p>
+      )}
+
+      <article
+        className="prose max-w-none dark:prose-invert"
+        dangerouslySetInnerHTML={{ __html: meditation.html }}
+      />
+      {meditation.is_confirmed !== false && (
+        <MeditationProgress key={meditation.date} date={meditation.date} />
+      )}
+      <SourceLink />
+    </div>
+  );
+}
+
+function SourceLink() {
+  return (
+    <a
+      href={SOURCE_URL}
+      target="_blank"
+      rel="noreferrer"
+      className="text-sm text-muted-foreground underline"
+    >
+      Abrir no site original
+    </a>
   );
 }
 

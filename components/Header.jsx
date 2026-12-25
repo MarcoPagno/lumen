@@ -19,6 +19,7 @@ export default function Header({ onOpenSidebar, user }) {
       <Button
         variant="ghost"
         size="icon"
+        className="lg:invisible"
         onClick={onOpenSidebar}
         aria-label="Abrir menu"
       >
@@ -35,13 +36,18 @@ export default function Header({ onOpenSidebar, user }) {
             <span className="text-sm font-medium truncate max-w-24">
               {user.username}
             </span>
-            <Button variant="outline" size="xs" onClick={handleLogout}>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={handleLogout}
+              aria-label="Sair"
+            >
               <LogOut />
             </Button>
           </>
         ) : (
           <Link href="/login" className="text-sm font-medium hover:underline">
-            Login
+            Entrar
           </Link>
         )}
       </div>

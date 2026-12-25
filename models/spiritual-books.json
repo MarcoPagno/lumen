@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "imitacao-de-cristo",
+    "title": "Imitação de Cristo",
+    "author": "Tomás de Kempis",
+    "description": "O livro cristão mais lido depois da Bíblia. Conselhos curtos sobre humildade, vida interior e Eucaristia.",
+    "days": 143
+  },
+  {
+    "slug": "filoteia",
+    "title": "Filoteia, introdução à vida devota",
+    "author": "São Francisco de Sales",
+    "description": "Como ser santo no meio do trabalho, da família e das amizades. Prático e bem-humorado.",
+    "days": 158
+  },
+  {
+    "slug": "a-pratica-do-amor-a-jesus-cristo",
+    "title": "A prática do amor a Jesus Cristo",
+    "author": "Santo Afonso Maria de Ligório",
+    "description": "O hino à caridade de São Paulo, comentado virtude por virtude.",
+    "days": 139
+  },
+  {
+    "slug": "tratado-da-verdadeira-devocao",
+    "title": "Tratado da verdadeira devoção à Santíssima Virgem",
+    "author": "São Luís Maria Grignion de Montfort",
+    "description": "A consagração a Jesus por Maria, que marcou São João Paulo II.",
+    "days": 75
+  },
+  {
+    "slug": "a-pratica-da-presenca-de-deus",
+    "title": "A prática da presença de Deus",
+    "author": "Irmão Lourenço da Ressurreição",
+    "description": "Conversas e cartas de um cozinheiro de convento que rezava entre as panelas. Bom para começar.",
+    "days": 23
+  },
+  {
+    "slug": "a-paixao-de-nosso-senhor-jesus-cristo",
+    "title": "A Paixão de Nosso Senhor Jesus Cristo",
+    "author": "Santo Afonso Maria de Ligório",
+    "description": "Meditações sobre a Paixão. Muito próprio para a Quaresma.",
+    "days": 103
+  },
+  {
+    "slug": "preparacao-para-a-morte",
+    "title": "Preparação para a morte",
+    "author": "Santo Afonso Maria de Ligório",
+    "description": "As verdades eternas, em meditações fortes, para viver melhor hoje.",
+    "days": 136
+  },
+  {
+    "slug": "glorias-de-maria",
+    "title": "Glórias de Maria",
+    "author": "Santo Afonso Maria de Ligório",
+    "description": "A Salve-Rainha explicada frase por frase, com as festas e virtudes de Nossa Senhora.",
+    "days": 212
+  },
+  {
+    "slug": "o-dialogo",
+    "title": "O Diálogo",
+    "author": "Santa Catarina de Sena",
+    "description": "A conversa da santa, doutora da Igreja, com Deus Pai. Mais denso.",
+    "days": 153
+  },
+  {
+    "slug": "didaque",
+    "title": "Didaqué, a instrução dos doze apóstolos",
+    "author": "Autor desconhecido, século I ou II",
+    "description": "Um dos textos cristãos mais antigos fora da Bíblia. Curtíssimo.",
+    "days": 12
+  }
+]

@@ -359,6 +359,155 @@ function filterOutput(user, feature, resource) {
       updated_at: resource.updated_at,
     };
   }
+
+  if (feature === "read:reading_goal:self" && Array.isArray(resource.goals)) {
+    return {
+      goals: resource.goals.map((goal) => filterOutput(user, feature, goal)),
+      streak: resource.streak,
+    };
+  }
+
+  if (
+    feature === "create:reading_goal" ||
+    feature === "read:reading_goal:self"
+  ) {
+    if (Array.isArray(resource)) {
+      return resource.map((goal) => filterOutput(user, feature, goal));
+    }
+
+    if (user.id !== resource.user_id) {
+      throw new ForbiddenError({
+        message: "You are not allowed to read another user's reading goal",
+        action: "Make sure you are accessing your own reading goal",
+      });
+    }
+
+    return {
+      id: resource.id,
+      book_id: resource.book_id,
+      title: resource.title,
+      total_pages: resource.total_pages,
+      pages_read: resource.pages_read,
+      start_date: resource.start_date,
+      deadline_date: resource.deadline_date,
+      status: resource.status,
+      today: resource.today_log_id
+        ? {
+            target_pages: resource.today_target_pages,
+            pages_read: resource.today_pages_read,
+            confirmed: resource.today_confirmed,
+          }
+        : null,
+      yesterday:
+        resource.yesterday_target_pages > 0
+          ? {
+              target_pages: resource.yesterday_target_pages,
+              pages_read: resource.yesterday_pages_read,
+              confirmed: resource.yesterday_confirmed,
+            }
+          : null,
+      is_overdue: resource.is_overdue ?? false,
+      created_at: resource.created_at,
+      updated_at: resource.updated_at,
+    };
+  }
+
+  if (feature === "update:reading_goal:self") {
+    if (user.id !== resource.goal.user_id) {
+      throw new ForbiddenError({
+        message: "You are not allowed to update another user's reading goal",
+        action: "Make sure you are accessing your own reading goal",
+      });
+    }
+
+    return {
+      goal: filterOutput(user, "read:reading_goal:self", resource.goal),
+      log: {
+        id: resource.log.id,
+        log_date: resource.log.log_date,
+        target_pages: resource.log.target_pages,
+        pages_read: resource.log.pages_read,
+        confirmed: resource.log.confirmed,
+        confirmed_at: resource.log.confirmed_at,
+      },
+    };
+  }
+
+  if (feature === "read:routine:self") {
+    if (user.id !== resource.user_id) {
+      throw new ForbiddenError({
+        message: "You are not allowed to read another user's routine",
+        action: "Make sure you are accessing your own routine",
+      });
+    }
+
+    return {
+      date: resource.date,
+      is_light_day: resource.is_light_day,
+      items: filterOutput(user, "update:routine:self", resource.items),
+      obligation_checks: resource.obligation_checks,
+      week: resource.week,
+      settings: resource.settings,
+    };
+  }
+
+  if (feature === "update:routine:self") {
+    if (Array.isArray(resource)) {
+      return resource.map((item) => filterOutput(user, feature, item));
+    }
+
+    if (user.id !== resource.user_id) {
+      throw new ForbiddenError({
+        message: "You are not allowed to access another user's routine",
+        action: "Make sure you are accessing your own routine",
+      });
+    }
+
+    return {
+      id: resource.id,
+      template_slug: resource.template_slug,
+      title: resource.title,
+      cue: resource.cue,
+      period: resource.period,
+      weekdays: resource.weekdays,
+      due_date: resource.due_date,
+      season: resource.season,
+      start_date: resource.start_date,
+      end_date: resource.end_date,
+      link: resource.link,
+      auto_source: resource.auto_source,
+      is_essential: resource.is_essential,
+      penance_on_miss: resource.penance_since !== null,
+      is_done: resource.is_done,
+    };
+  }
+
+  if (feature === "read:penance:self" || feature === "update:penance:self") {
+    if (Array.isArray(resource)) {
+      return resource.map((penance) => filterOutput(user, feature, penance));
+    }
+
+    if (user.id !== resource.user_id) {
+      throw new ForbiddenError({
+        message: "You are not allowed to access another user's penances",
+        action: "Make sure you are accessing your own penances",
+      });
+    }
+
+    return {
+      id: resource.id,
+      type: resource.type,
+      description: resource.description,
+      reason: resource.reason,
+      source: resource.source,
+      source_id: resource.source_id,
+      assigned_date: resource.assigned_date,
+      status: resource.status,
+      completed_at: resource.completed_at,
+      created_at: resource.created_at,
+      updated_at: resource.updated_at,
+    };
+  }
 }
 
 function validateUser(user) {

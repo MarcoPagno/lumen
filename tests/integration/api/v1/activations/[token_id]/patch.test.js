@@ -153,6 +153,13 @@ describe("PATCH /api/v1/activations/[token_id]", () => {
         "create:book",
         "read:book:self",
         "update:book:self",
+        "create:reading_goal",
+        "read:reading_goal:self",
+        "update:reading_goal:self",
+        "read:penance:self",
+        "update:penance:self",
+        "read:routine:self",
+        "update:routine:self",
       ]);
     });
 

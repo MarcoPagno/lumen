@@ -5,6 +5,7 @@ import useSWR from "swr";
 import { Button } from "src/components/ui/button";
 import { Input } from "src/components/ui/input";
 import FavoriteButton from "components/FavoriteButton.jsx";
+import { useUser } from "hooks/useUser.js";
 import { ThemeBadges } from "components/ReadingBadges.jsx";
 import {
   AREA_LABELS,
@@ -51,6 +52,7 @@ function buildQuery(filters, page) {
 
 export default function BibliotecaPage() {
   const router = useRouter();
+  const { user } = useUser();
   const [filters, setFilters] = useState(null);
   const [searchInput, setSearchInput] = useState("");
   const [page, setPage] = useState(1);
@@ -103,6 +105,11 @@ export default function BibliotecaPage() {
         <p className="text-sm text-muted-foreground">
           Todos os textos importados. Toque em um para ler.
         </p>
+        {user?.features?.includes("create:reading") && (
+          <Button asChild variant="outline" className="mt-3">
+            <Link href="/leituras/adicionar">Adicionar leitura</Link>
+          </Button>
+        )}
       </div>
 
       {filters.book && (

@@ -32,6 +32,8 @@ export default function LoginPage() {
         return;
       }
       setErrorMessage(await parseApiError(response));
+    } catch {
+      setErrorMessage({ message: "Sem conexão. Tente de novo." });
     } finally {
       setIsLoading(false);
     }

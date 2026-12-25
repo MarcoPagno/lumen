@@ -2,6 +2,8 @@ import Head from "next/head";
 import Router from "next/router";
 import { useState, useEffect } from "react";
 import Header from "components/Header.jsx";
+import NavMenu from "components/NavMenu.jsx";
+import SectionTabs from "components/SectionTabs.jsx";
 import Sidebar from "components/Sidebar.jsx";
 import { useUser } from "hooks/useUser.js";
 
@@ -76,14 +78,22 @@ export default function DefaultLayout({ children, title }) {
             />
           </>
         )}
-        <main className="flex-1 max-w-2xl w-full mx-auto px-4 py-6 relative">
-          {isNavigating && (
-            <div className="absolute inset-0 flex items-center justify-center bg-background/60 z-10">
-              <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-            </div>
-          )}
-          {children}
-        </main>
+        <div className="flex flex-1">
+          <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-64 shrink-0 border-r border-border lg:flex">
+            {mounted && (
+              <NavMenu isDark={isDark} onToggleDark={toggleColorMode} />
+            )}
+          </aside>
+          <main className="relative mx-auto w-full max-w-2xl min-w-0 flex-1 px-4 py-6">
+            {isNavigating && (
+              <div className="absolute inset-0 flex items-center justify-center bg-background/60 z-10">
+                <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+              </div>
+            )}
+            {mounted && <SectionTabs />}
+            {children}
+          </main>
+        </div>
       </div>
     </>
   );

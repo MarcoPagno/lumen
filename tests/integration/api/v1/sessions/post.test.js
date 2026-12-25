@@ -117,6 +117,13 @@ describe("POST /api/v1/sessions", () => {
         "create:book",
         "read:book:self",
         "update:book:self",
+        "create:reading_goal",
+        "read:reading_goal:self",
+        "update:reading_goal:self",
+        "read:penance:self",
+        "update:penance:self",
+        "read:routine:self",
+        "update:routine:self",
       ]);
 
       const response = await fetch(`${webserver.origin}/api/v1/sessions`, {
