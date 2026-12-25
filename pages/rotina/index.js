@@ -31,7 +31,8 @@ export default function RotinaPage() {
 
   const usedSlugs = items.map((item) => item.template_slug);
   const suggestions = templates.filter(
-    (template) => !usedSlugs.includes(template.slug),
+    (template) =>
+      template.is_suggested !== false && !usedSlugs.includes(template.slug),
   );
 
   async function addSuggestion(slug) {

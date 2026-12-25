@@ -67,6 +67,14 @@
     "auto_source": "quick_reading"
   },
   {
+    "slug": "leitura-espiritual",
+    "title": "Leitura espiritual",
+    "period": "anytime",
+    "link": "/leituras/espirituais",
+    "auto_source": "spiritual_book",
+    "is_suggested": false
+  },
+  {
     "slug": "dever",
     "title": "O trabalho mais importante do dia, bem feito",
     "period": "anytime",

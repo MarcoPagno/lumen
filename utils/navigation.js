@@ -29,13 +29,18 @@ export const SECTIONS = [
   },
   {
     label: "Leitura",
-    hint: "Ler agora, livros, metas",
+    hint: "Ler agora, espirituais, metas",
     icon: BookOpen,
     pages: [
       { href: "/leituras", label: "Ler agora", feature: "read:reading" },
       {
         href: "/leituras/estou-lendo",
         label: "Estou lendo",
+        feature: "read:book:self",
+      },
+      {
+        href: "/leituras/espirituais",
+        label: "Leituras espirituais",
         feature: "read:book:self",
       },
       { href: "/metas", label: "Metas", feature: "read:reading_goal:self" },
@@ -50,7 +55,7 @@ export const SECTIONS = [
         feature: "read:reading_log:self",
       },
     ],
-    related: ["/leituras/adicionar"],
+    related: ["/leituras/adicionar", "/leituras/espirituais/[slug]"],
   },
   {
     label: "Oração",

@@ -32,6 +32,11 @@ const TRANSLATIONS = [
   [/^No review is due/, "Não há revisão para fazer neste tema agora."],
   [/^Diary entry cannot be empty/, "Escreva algo antes de salvar."],
   [/^This season is over/, "Este tempo já terminou."],
+  [/^This passage can't be read yet/, "Leia os trechos na ordem."],
+  [
+    /^This passage can't be changed/,
+    "Só dá para desfazer o último trecho lido hoje.",
+  ],
   [/^No reading available/, "Não há leitura disponível."],
   [/^This page was already added/, "Esta página já foi adicionada."],
   [/^Could not access the page/, "Não foi possível abrir essa página."],
