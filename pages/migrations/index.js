@@ -1,5 +1,6 @@
 import { useState } from "react";
 import useSWR from "swr";
+import { LoadError } from "components/Card.jsx";
 import { Button } from "src/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "src/components/ui/alert";
 
@@ -12,6 +13,7 @@ async function fetchMigrations() {
 export default function MigrationPage() {
   const {
     data: migrations,
+    error: loadError,
     isLoading,
     mutate,
   } = useSWR("/api/v1/migrations", fetchMigrations);
@@ -68,7 +70,9 @@ export default function MigrationPage() {
         </Alert>
       )}
 
-      {isLoading ? (
+      {loadError ? (
+        <LoadError onRetry={() => mutate()} />
+      ) : isLoading ? (
         <p className="text-muted-foreground">Carregando...</p>
       ) : !migrations?.length ? (
         <p className="text-muted-foreground">Nenhuma migration pendente.</p>
