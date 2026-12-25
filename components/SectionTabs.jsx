@@ -2,12 +2,16 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { cn } from "#lib/utils";
+import { useToday } from "hooks/useToday.js";
 import { useUser } from "hooks/useUser.js";
-import { getSections, isInSection } from "utils/navigation.js";
+import { getSections, isInSection, SEASONS_PAGE } from "utils/navigation.js";
+import { getHighlightedSeason } from "utils/seasons.js";
 
 export default function SectionTabs() {
   const { pathname } = useRouter();
   const { user } = useUser();
+  const today = useToday();
+  const season = today && getHighlightedSeason(today.date);
   const listRef = useRef(null);
   const section = getSections(user).find((current) =>
     isInSection(current, pathname),
@@ -32,16 +36,20 @@ export default function SectionTabs() {
     >
       {section.pages.map(({ href, label }) => {
         const isCurrent = href === pathname;
+        const isInSeason = season && href === SEASONS_PAGE;
         return (
           <Link
             key={href}
             href={href}
             aria-current={isCurrent ? "page" : undefined}
+            data-liturgical={isInSeason ? "violet" : undefined}
             className={cn(
               "flex min-h-11 shrink-0 items-center border-b-2 px-3 text-sm whitespace-nowrap",
               isCurrent
                 ? "border-primary font-medium text-primary"
                 : "border-transparent text-muted-foreground hover:text-foreground",
+              isInSeason && "font-medium text-liturgical",
+              isInSeason && isCurrent && "border-liturgical",
             )}
           >
             {label}

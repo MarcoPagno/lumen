@@ -14,6 +14,7 @@ import routineService from "services/routineService.js";
 import { parseApiError } from "utils/api.js";
 import { fetchAPI } from "utils/fetcher.js";
 import { pluralize } from "utils/dates.js";
+import { describeTodayQuota } from "utils/readingGoals.js";
 import { adaptItem } from "utils/liturgy.js";
 
 const PERIOD_LABELS = {
@@ -107,7 +108,7 @@ export default function DayPlan({
         <p key={goal.id}>
           O prazo de {goal.title} passou.{" "}
           <Link href="/metas" className="font-medium underline">
-            Escolher nova data
+            Ajustar meta
           </Link>
         </p>
       ))}
@@ -225,8 +226,8 @@ function ReadingGoalPanel({ goals, date, onChange }) {
       {goals.filter(hasQuota).map((goal) => (
         <div key={goal.id} className="flex flex-col gap-2">
           <p>
-            <strong className="font-medium">{goal.title}</strong>:{" "}
-            {pluralize(goal.today.target_pages, "página", "páginas")} hoje
+            <strong className="font-medium">{goal.title}</strong>: hoje,{" "}
+            {describeTodayQuota(goal.today)}
           </p>
           <GoalLogForm
             key={`${goal.id}-${date}`}
@@ -239,7 +240,7 @@ function ReadingGoalPanel({ goals, date, onChange }) {
         </div>
       ))}
       <Link href="/metas" className="text-sm underline">
-        Ver todas as metas
+        Ver ou ajustar minhas metas
       </Link>
     </div>
   );

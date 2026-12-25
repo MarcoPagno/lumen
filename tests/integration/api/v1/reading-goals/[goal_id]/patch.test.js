@@ -37,6 +37,117 @@ async function createGoalStartedDaysAgo(user, days, deadlineOffset) {
   return goal;
 }
 
+// 100 pages, 10 per day, with `days` days behind on which nothing was read.
+async function createPacedGoal(user, days, missed_day_policy) {
+  const goal = await orchestrator.createReadingGoal(user, {
+    pages_per_day: 10,
+    missed_day_policy,
+  });
+  await database.query({
+    text: `UPDATE reading_goals SET start_date = $2, plan_start_date = $2 WHERE id = $1;`,
+    values: [goal.id, orchestrator.addDays(-days)],
+  });
+  return goal;
+}
+
+async function findGoal(user) {
+  const [goal] = await readingGoalModel.findActiveByUser(user.id);
+  return goal;
+}
+
+describe("Missed days", () => {
+  test("readjusting keeps the pages per day and moves the forecast", async () => {
+    const { user } = await orchestrator.createUserActivateAndReturnSession();
+    await createPacedGoal(user, 2, "readjust");
+    expect(await findGoal(user)).toMatchObject({
+      today_target_pages: 10,
+      today_carried_pages: 0,
+      forecast_date: orchestrator.addDays(9),
+    });
+  });
+
+  test("catching up adds what was missed and keeps the forecast", async () => {
+    const { user, session } =
+      await orchestrator.createUserActivateAndReturnSession();
+    const goal = await createPacedGoal(user, 2, "catch_up");
+    expect(await findGoal(user)).toMatchObject({
+      yesterday_target_pages: 20,
+      today_target_pages: 30,
+      today_carried_pages: 20,
+      forecast_date: orchestrator.addDays(7),
+    });
+
+    // Read yesterday and forgot to log it: only the rest is still owed.
+    await send(
+      session,
+      goal,
+      { pages_read: 15, log_date: orchestrator.addDays(-1) },
+      "/logs",
+    );
+    expect(await findGoal(user)).toMatchObject({
+      today_target_pages: 15,
+      today_carried_pages: 5,
+    });
+  });
+
+  test("a light day adds nothing to catch up", async () => {
+    const { user } = await orchestrator.createUserActivateAndReturnSession();
+    await createPacedGoal(user, 1, "catch_up");
+    await database.query({
+      text: `INSERT INTO routine_light_days (user_id, light_date) VALUES ($1, $2);`,
+      values: [user.id, orchestrator.addDays(-1)],
+    });
+    expect(await findGoal(user)).toMatchObject({ today_target_pages: 10 });
+  });
+
+  test("adjusting the goal starts clean, and lasts after logging again", async () => {
+    const { user, session } =
+      await orchestrator.createUserActivateAndReturnSession();
+    const goal = await createPacedGoal(user, 3, "catch_up");
+    expect(await findGoal(user)).toMatchObject({ today_target_pages: 40 });
+
+    const response = await send(session, goal, { pages_per_day: 5 });
+    expect(response.status).toBe(200);
+    const adjusted = { today_target_pages: 5, today_carried_pages: 0 };
+    expect(await findGoal(user)).toMatchObject({
+      ...adjusted,
+      missed_day_policy: "catch_up",
+    });
+
+    await send(
+      session,
+      goal,
+      { pages_read: 2, log_date: orchestrator.addDays(-1) },
+      "/logs",
+    );
+    expect(await findGoal(user)).toMatchObject(adjusted);
+  });
+
+  test("a goal can change between a deadline and pages per day", async () => {
+    const { user, session } =
+      await orchestrator.createUserActivateAndReturnSession();
+    const goal = await createGoalStartedDaysAgo(user, 6, -3);
+    expect(await findGoal(user)).toMatchObject({ is_overdue: true });
+
+    await send(session, goal, { pages_per_day: 20 });
+    expect(await findGoal(user)).toMatchObject({
+      is_overdue: false,
+      deadline_date: null,
+      today_target_pages: 20,
+      forecast_date: orchestrator.addDays(4),
+    });
+
+    await send(session, goal, { deadline_date: orchestrator.addDays(9) });
+    expect(await findGoal(user)).toMatchObject({
+      pages_per_day: null,
+      today_target_pages: 10,
+    });
+
+    const invalid = await send(session, goal, { pages_per_day: 101 });
+    expect(invalid.status).toBe(400);
+  });
+});
+
 describe("Reading goals over several days", () => {
   test("days on which the app was not opened count, with a single penance", async () => {
     const { user } = await orchestrator.createUserActivateAndReturnSession();

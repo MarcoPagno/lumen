@@ -2,6 +2,7 @@ import database from "infra/database.js";
 import localDate from "infra/date.js";
 import { ValidationError, NotFoundError } from "infra/errors.js";
 import bookModel from "models/book.js";
+import readingPlanModel from "models/reading-plan.js";
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -11,22 +12,26 @@ const MAX_TOTAL_PAGES = 100000;
 const GOAL_COLUMNS = `
   *,
   to_char(start_date, 'YYYY-MM-DD') AS start_date,
-  to_char(deadline_date, 'YYYY-MM-DD') AS deadline_date`;
+  to_char(deadline_date, 'YYYY-MM-DD') AS deadline_date,
+  to_char(plan_start_date, 'YYYY-MM-DD') AS plan_start_date`;
 
 const LOG_COLUMNS = `*, to_char(log_date, 'YYYY-MM-DD') AS log_date`;
 
 async function create(userId, inputValues) {
   validateTitle(inputValues.title);
   validateTotalPages(inputValues.total_pages);
-  validateDeadline(inputValues.deadline_date);
+  const plan = buildPlan(inputValues, inputValues.total_pages);
+  const missedDayPolicy = inputValues.missed_day_policy ?? "readjust";
+  validateMissedDayPolicy(missedDayPolicy);
   const bookId = inputValues.book_id
     ? (await bookModel.findById(inputValues.book_id, userId)).id
     : null;
 
   const result = await database.query({
     text: `
-      INSERT INTO reading_goals (user_id, book_id, title, total_pages, start_date, deadline_date)
-      VALUES ($1, $2, $3, $4, $5, $6)
+      INSERT INTO reading_goals
+        (user_id, book_id, title, total_pages, start_date, plan_start_date, deadline_date, pages_per_day, missed_day_policy)
+      VALUES ($1, $2, $3, $4, $5, $5, $6, $7, $8)
       RETURNING ${GOAL_COLUMNS};`,
     values: [
       userId,
@@ -34,50 +39,144 @@ async function create(userId, inputValues) {
       inputValues.title.trim(),
       inputValues.total_pages,
       localDate.getTodayDateOnly(),
-      inputValues.deadline_date,
+      plan.deadline_date,
+      plan.pages_per_day,
+      missedDayPolicy,
     ],
   });
 
   return result.rows[0];
 }
 
-// Quota for one day: what is left divided by the days left, counting that day.
-// After the deadline there is no quota until the user picks a new date.
-function calculateTarget({ totalPages, pagesRead, deadlineDate, date }) {
-  const remainingPages = totalPages - pagesRead;
-  const remainingDays = localDate.diffInDays(date, deadlineDate) + 1;
+// A goal follows either a deadline or a number of pages per day.
+function buildPlan(inputValues, totalPages) {
+  const plan = {
+    deadline_date: inputValues.deadline_date ?? null,
+    pages_per_day: inputValues.pages_per_day ?? null,
+  };
 
-  if (remainingPages <= 0 || remainingDays <= 0) return 0;
-  return Math.ceil(remainingPages / remainingDays);
+  if (plan.pages_per_day === null) {
+    validateDeadline(plan.deadline_date);
+  } else {
+    if (plan.deadline_date !== null) {
+      throw new ValidationError({
+        message: "Choose either a deadline or a number of pages per day",
+        action: "Send only one of `deadline_date` and `pages_per_day`",
+      });
+    }
+    validatePagesPerDay(plan.pages_per_day, totalPages);
+  }
+
+  return plan;
 }
 
 // Creates the logs of every day since the last one, including days on which
 // the app was never opened. Pages read can't have changed in the gap, so the
 // quota of each missing day is still computable afterwards.
 async function syncLogs(userId) {
-  await database.query({
+  const today = localDate.getTodayDateOnly();
+
+  const result = await database.query({
     text: `
-      INSERT INTO reading_goal_logs (goal_id, log_date, target_pages)
-      SELECT
-        goal.id,
-        goal.first_day + n,
-        CEIL(
-          GREATEST(goal.total_pages - goal.pages_read, 0)::decimal
-          / (goal.deadline_date - (goal.first_day + n) + 1)
-        )::integer
-      FROM (
-        SELECT g.*, COALESCE(MAX(l.log_date) + 1, g.start_date) AS first_day
+      SELECT * FROM (
+        SELECT
+          g.*,
+          to_char(g.deadline_date, 'YYYY-MM-DD') AS deadline_date,
+          to_char(g.plan_start_date, 'YYYY-MM-DD') AS plan_start_date,
+          to_char(COALESCE(MAX(l.log_date) + 1, g.start_date), 'YYYY-MM-DD') AS first_day,
+          to_char(LEAST($2::date, g.deadline_date), 'YYYY-MM-DD') AS last_day
         FROM reading_goals g
         LEFT JOIN reading_goal_logs l ON l.goal_id = g.id
         WHERE g.user_id = $1 AND g.status = 'active'
         GROUP BY g.id
-      ) goal
-      CROSS JOIN LATERAL generate_series(
-        0, LEAST($2::date, goal.deadline_date) - goal.first_day
-      ) AS n
-      ON CONFLICT (goal_id, log_date) DO NOTHING;`,
-    values: [userId, localDate.getTodayDateOnly()],
+      ) goals
+      WHERE first_day <= last_day;`,
+    values: [userId, today],
   });
+
+  for (const goal of result.rows) await createMissingLogs(goal);
+}
+
+async function createMissingLogs(goal) {
+  const dayCount = localDate.diffInDays(goal.first_day, goal.last_day) + 1;
+  const dates = Array.from({ length: dayCount }, (_, index) =>
+    localDate.addDays(goal.first_day, index),
+  );
+
+  const lightDays = await findLightDays(goal.user_id);
+  let previousLog = await findLog(
+    database,
+    goal.id,
+    localDate.addDays(goal.first_day, -1),
+  );
+  const logs = dates.map((date) => {
+    const log = buildQuota(goal, date, previousLog, lightDays);
+    previousLog = { ...log, log_date: date, pages_read: 0 };
+    return log;
+  });
+
+  await database.query({
+    text: `
+      INSERT INTO reading_goal_logs (goal_id, log_date, target_pages, carried_pages)
+      SELECT $1, * FROM unnest($2::date[], $3::integer[], $4::integer[])
+      ON CONFLICT (goal_id, log_date) DO NOTHING;`,
+    values: [
+      goal.id,
+      dates,
+      logs.map((log) => log.target_pages),
+      logs.map((log) => log.carried_pages),
+    ],
+  });
+}
+
+async function findLightDays(userId, connection = database) {
+  const result = await connection.query({
+    text: `
+      SELECT to_char(light_date, 'YYYY-MM-DD') AS light_date
+      FROM routine_light_days WHERE user_id = $1;`,
+    values: [userId],
+  });
+  return new Set(result.rows.map((row) => row.light_date));
+}
+
+// `goal.pages_read` must not include the pages of that day. A new plan starts
+// clean: what was owed before it is no longer carried.
+function buildQuota(goal, date, previousLog, lightDays) {
+  const isCarrying =
+    goal.missed_day_policy === "catch_up" &&
+    previousLog &&
+    date > goal.plan_start_date;
+  const carriedPages = isCarrying
+    ? Math.min(
+        readingPlanModel.calculateCarriedPages(
+          previousLog,
+          lightDays.has(previousLog.log_date),
+        ),
+        goal.total_pages - goal.pages_read,
+      )
+    : 0;
+
+  return {
+    carried_pages: carriedPages,
+    target_pages: readingPlanModel.calculateTarget({
+      totalPages: goal.total_pages,
+      pagesRead: goal.pages_read,
+      deadlineDate: goal.deadline_date,
+      pagesPerDay: goal.pages_per_day,
+      carriedPages,
+      date,
+    }),
+  };
+}
+
+async function loadQuota(connection, goal, date) {
+  const previousLog = await findLog(
+    connection,
+    goal.id,
+    localDate.addDays(date, -1),
+  );
+  const lightDays = await findLightDays(goal.user_id, connection);
+  return buildQuota(goal, date, previousLog, lightDays);
 }
 
 // Active goals plus the ones finished today, which stay visible so that the
@@ -95,6 +194,7 @@ async function findActiveByUser(userId) {
         to_char(g.deadline_date, 'YYYY-MM-DD') AS deadline_date,
         l.id AS today_log_id,
         l.target_pages AS today_target_pages,
+        l.carried_pages AS today_carried_pages,
         l.pages_read AS today_pages_read,
         l.confirmed AS today_confirmed,
         y.target_pages AS yesterday_target_pages,
@@ -106,13 +206,26 @@ async function findActiveByUser(userId) {
       WHERE
         g.user_id = $1
         AND (g.status = 'active' OR (g.status = 'completed' AND l.pages_read > 0))
-      ORDER BY g.deadline_date < $2::date, g.deadline_date ASC, g.created_at ASC;`,
+      ORDER BY COALESCE(g.deadline_date < $2::date, false), g.deadline_date ASC, g.created_at ASC;`,
     values: [userId, today],
   });
 
   return result.rows.map((goal) => ({
     ...goal,
-    is_overdue: goal.status === "active" && goal.deadline_date < today,
+    is_overdue:
+      goal.status === "active" &&
+      goal.deadline_date !== null &&
+      goal.deadline_date < today,
+    forecast_date: goal.pages_per_day
+      ? readingPlanModel.getForecastDate({
+          totalPages: goal.total_pages,
+          pagesRead: goal.pages_read,
+          pagesReadToday: goal.today_pages_read ?? 0,
+          pagesPerDay: goal.pages_per_day,
+          carriedPages: goal.today_carried_pages ?? 0,
+          date: today,
+        })
+      : goal.deadline_date,
   }));
 }
 
@@ -129,19 +242,14 @@ async function findGoal(goalId) {
 }
 
 async function upsertLog(connection, goal, dateOnlyString) {
-  const target = calculateTarget({
-    totalPages: goal.total_pages,
-    pagesRead: goal.pages_read,
-    deadlineDate: goal.deadline_date,
-    date: dateOnlyString,
-  });
+  const quota = await loadQuota(connection, goal, dateOnlyString);
 
   await connection.query({
     text: `
-      INSERT INTO reading_goal_logs (goal_id, log_date, target_pages)
-      VALUES ($1, $2, $3)
+      INSERT INTO reading_goal_logs (goal_id, log_date, target_pages, carried_pages)
+      VALUES ($1, $2, $3, $4)
       ON CONFLICT (goal_id, log_date) DO NOTHING;`,
-    values: [goal.id, dateOnlyString, target],
+    values: [goal.id, dateOnlyString, quota.target_pages, quota.carried_pages],
   });
 
   return await findLog(connection, goal.id, dateOnlyString);
@@ -168,10 +276,17 @@ async function saveLog(connection, log) {
         confirmed_at = CASE
           WHEN $4 THEN COALESCE(confirmed_at, timezone('utc', now()))
         END,
+        carried_pages = $5,
         updated_at = timezone('utc', now())
       WHERE id = $1
       RETURNING ${LOG_COLUMNS};`,
-    values: [log.id, log.target_pages, log.pages_read, isLogConfirmed(log)],
+    values: [
+      log.id,
+      log.target_pages,
+      log.pages_read,
+      isLogConfirmed(log),
+      log.carried_pages,
+    ],
   });
   return result.rows[0];
 }
@@ -288,9 +403,11 @@ async function update(goalId, userId, inputValues) {
       action: "Use `abandoned` to give up on a goal",
     });
   }
-  if ("deadline_date" in inputValues) {
-    validateDeadline(inputValues.deadline_date);
+  if ("missed_day_policy" in inputValues) {
+    validateMissedDayPolicy(inputValues.missed_day_policy);
   }
+  const hasNewPace =
+    "deadline_date" in inputValues || "pages_per_day" in inputValues;
 
   const today = localDate.getTodayDateOnly();
   await syncLogs(userId);
@@ -305,7 +422,13 @@ async function update(goalId, userId, inputValues) {
 
     const updatedGoal = await saveGoal(client, {
       ...goal,
-      deadline_date: inputValues.deadline_date ?? goal.deadline_date,
+      ...(hasNewPace && buildPlan(inputValues, goal.total_pages)),
+      missed_day_policy:
+        inputValues.missed_day_policy ?? goal.missed_day_policy,
+      plan_start_date:
+        hasNewPace || "missed_day_policy" in inputValues
+          ? today
+          : goal.plan_start_date,
       status: inputValues.status ?? goal.status,
     });
 
@@ -336,10 +459,21 @@ async function saveGoal(connection, goal) {
         pages_read = $2,
         status = $3,
         deadline_date = $4,
+        pages_per_day = $5,
+        missed_day_policy = $6,
+        plan_start_date = $7,
         updated_at = timezone('utc', now())
       WHERE id = $1
       RETURNING ${GOAL_COLUMNS};`,
-    values: [goal.id, goal.pages_read, goal.status, goal.deadline_date],
+    values: [
+      goal.id,
+      goal.pages_read,
+      goal.status,
+      goal.deadline_date,
+      goal.pages_per_day,
+      goal.missed_day_policy,
+      goal.plan_start_date,
+    ],
   });
   return result.rows[0];
 }
@@ -348,15 +482,12 @@ async function recalculateLog(connection, goal, date) {
   const log = await findLog(connection, goal.id, date);
   if (!log) return;
 
-  await saveLog(connection, {
-    ...log,
-    target_pages: calculateTarget({
-      totalPages: goal.total_pages,
-      pagesRead: goal.pages_read - log.pages_read,
-      deadlineDate: goal.deadline_date,
-      date,
-    }),
-  });
+  const quota = await loadQuota(
+    connection,
+    { ...goal, pages_read: goal.pages_read - log.pages_read },
+    date,
+  );
+  await saveLog(connection, { ...log, ...quota });
 }
 
 // Days in a row on which every quota was met. Today only adds to the streak,
@@ -436,6 +567,28 @@ function validateDeadline(deadlineDate) {
   }
 }
 
+function validatePagesPerDay(pagesPerDay, totalPages) {
+  if (
+    !Number.isInteger(pagesPerDay) ||
+    pagesPerDay < 1 ||
+    pagesPerDay > totalPages
+  ) {
+    throw new ValidationError({
+      message: `Pages per day must be an integer between 1 and ${totalPages}`,
+      action: "Inform how many pages you plan to read each day",
+    });
+  }
+}
+
+function validateMissedDayPolicy(policy) {
+  if (!readingPlanModel.MISSED_DAY_POLICIES.includes(policy)) {
+    throw new ValidationError({
+      message: "Invalid missed day policy",
+      action: "Use `readjust` or `catch_up`",
+    });
+  }
+}
+
 function validateLogDate(date, allowedDates) {
   if (!allowedDates.includes(date)) {
     throw new ValidationError({
@@ -457,7 +610,6 @@ function validatePagesRead(pagesRead) {
 const readingGoalModel = {
   create,
   update,
-  calculateTarget,
   syncLogs,
   findActiveByUser,
   getOrCreateLogForDate,

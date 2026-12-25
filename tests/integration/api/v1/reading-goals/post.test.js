@@ -54,6 +54,9 @@ describe("POST /api/v1/reading-goals", () => {
         pages_read: 0,
         start_date: responseBody.start_date,
         deadline_date: deadline,
+        pages_per_day: null,
+        missed_day_policy: "readjust",
+        forecast_date: null,
         status: "active",
         today: null,
         yesterday: null,
@@ -75,6 +78,55 @@ describe("POST /api/v1/reading-goals", () => {
       // 5 days total from today to deadline (inclusive): ceil(100 / 5) = 20
       expect(createdGoal.today.target_pages).toBe(20);
       expect(createdGoal.today.confirmed).toBe(false);
+    });
+
+    test("creates a goal of pages per day, with a forecast", async () => {
+      const { session } =
+        await orchestrator.createUserActivateAndReturnSession();
+      const headers = {
+        "Content-Type": "application/json",
+        Cookie: `session_id=${session.token}`,
+      };
+      const url = `${webserver.origin}/api/v1/reading-goals`;
+      const post = (values) =>
+        fetch(url, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            title: "Filoteia",
+            total_pages: 100,
+            ...values,
+          }),
+        });
+
+      const response = await post({
+        pages_per_day: 15,
+        missed_day_policy: "catch_up",
+      });
+      expect(response.status).toBe(201);
+
+      const { goals } = await (await fetch(url, { headers })).json();
+      expect(goals).toHaveLength(1);
+      expect(goals[0]).toMatchObject({
+        deadline_date: null,
+        pages_per_day: 15,
+        missed_day_policy: "catch_up",
+        forecast_date: orchestrator.addDays(6),
+        is_overdue: false,
+        today: { target_pages: 15, carried_pages: 0 },
+      });
+
+      const deadline_date = orchestrator.addDays(5);
+      const invalid = [
+        {},
+        { pages_per_day: 0 },
+        { pages_per_day: 101 },
+        { pages_per_day: 10, deadline_date },
+        { pages_per_day: 10, missed_day_policy: "outra" },
+      ];
+      for (const values of invalid) {
+        expect((await post(values)).status).toBe(400);
+      }
     });
 
     test("returns 400 when `total_pages` is not a positive integer", async () => {

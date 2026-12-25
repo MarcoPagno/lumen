@@ -9,6 +9,7 @@ import {
   filterPages,
   getSections,
   isInSection,
+  SEASONS_PAGE,
 } from "utils/navigation.js";
 import { describeCountdown, getHighlightedSeason } from "utils/seasons.js";
 
@@ -31,7 +32,8 @@ export default function NavMenu({ isDark, onToggleDark, onNavigate }) {
       >
         {getSections(user).map((section) => {
           const isCurrent = isInSection(section, pathname);
-          const isHighlighted = section.key === "season" && Boolean(season);
+          const isInSeason =
+            season && section.pages.some(({ href }) => href === SEASONS_PAGE);
           const Icon = section.icon;
           return (
             <Link
@@ -39,25 +41,24 @@ export default function NavMenu({ isDark, onToggleDark, onNavigate }) {
               href={section.pages[0].href}
               onClick={onNavigate}
               aria-current={isCurrent ? "true" : undefined}
-              data-liturgical={isHighlighted ? "violet" : undefined}
-              className={cn(
-                ROW,
-                isCurrent && CURRENT_ROW,
-                isHighlighted &&
-                  "bg-liturgical-soft font-medium text-liturgical ring-1 ring-liturgical/40",
-              )}
+              className={cn(ROW, isCurrent && CURRENT_ROW)}
             >
               <Icon aria-hidden="true" className="size-5 shrink-0" />
               <span>
-                <span className="block">
-                  {isHighlighted ? season.name : section.label}
-                </span>
-                {section.hint && (
-                  <span className="block text-sm font-normal text-muted-foreground">
-                    {isHighlighted
-                      ? describeCountdown(season, today.date)
-                      : section.hint}
+                <span className="block">{section.label}</span>
+                {isInSeason ? (
+                  <span
+                    data-liturgical="violet"
+                    className="block text-sm font-medium text-liturgical"
+                  >
+                    {season.name}: {describeCountdown(season, today.date)}
                   </span>
+                ) : (
+                  section.hint && (
+                    <span className="block text-sm font-normal text-muted-foreground">
+                      {section.hint}
+                    </span>
+                  )
                 )}
               </span>
             </Link>

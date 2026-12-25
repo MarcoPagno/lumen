@@ -9,6 +9,10 @@ const TRANSLATIONS = [
     /^Total pages must be an integer between 1 and (\d+)/,
     "O livro precisa ter entre 1 e $1 páginas.",
   ],
+  [
+    /^Pages per day must be an integer between 1 and (\d+)/,
+    "Escolha entre 1 e $1 páginas por dia.",
+  ],
   [/^Deadline cannot be in the past/, "O prazo não pode ser no passado."],
   [/^(Deadline|Due date) must be/, "Informe uma data válida."],
   [/^(Progress can only|Only today)/, "Só dá para marcar hoje ou ontem."],
