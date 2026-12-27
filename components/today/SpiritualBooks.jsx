@@ -7,6 +7,7 @@ import Card, { LoadError } from "components/Card.jsx";
 import PassageText from "components/PassageText.jsx";
 import { usePassage } from "hooks/usePassage.js";
 import { fetchAPI } from "utils/fetcher.js";
+import { getBookUrl } from "utils/study.js";
 
 const WORDS_PER_MINUTE = 200;
 
@@ -47,7 +48,7 @@ function TodayPassage({ book, date }) {
 
   if (passage.is_read && !isOpen) {
     const isFinished = passage.number === passage.total;
-    const bookUrl = `/leituras/espirituais/${book.slug}`;
+    const bookUrl = getBookUrl(book);
 
     return (
       <div className="flex min-h-12 flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3">

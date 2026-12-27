@@ -5,9 +5,27 @@ import authorizationModel from "models/authorization.js";
 
 export default createRouter()
   .use(controller.injectAnonymousOrUser)
+  .get(controller.canRequest("read:topic:self"), getHandler)
   .post(controller.canRequest("create:review"), postHandler)
   .patch(controller.canRequest("create:review"), patchHandler)
   .handler(controller.errorHandlers);
+
+async function getHandler(request, response) {
+  const userTryingToGet = request.context.user;
+
+  const history = await reviewModel.getFinishedHistory(
+    request.query.topic_id,
+    userTryingToGet.id,
+  );
+
+  const secureOutputValues = authorizationModel.filterOutput(
+    userTryingToGet,
+    "create:review",
+    history,
+  );
+
+  response.status(200).json(secureOutputValues);
+}
 
 async function postHandler(request, response) {
   const userTryingToPost = request.context.user;

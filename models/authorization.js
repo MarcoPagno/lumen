@@ -123,6 +123,9 @@ function filterOutput(user, feature, resource) {
         status: resource.status,
         created_at: resource.created_at,
         updated_at: resource.updated_at,
+        ...("next_review_date" in resource && {
+          next_review_date: resource.next_review_date,
+        }),
       };
     }
     throw new ForbiddenError({
@@ -390,10 +393,14 @@ function filterOutput(user, feature, resource) {
       pages_read: resource.pages_read,
       start_date: resource.start_date,
       deadline_date: resource.deadline_date,
+      pages_per_day: resource.pages_per_day,
+      missed_day_policy: resource.missed_day_policy,
+      forecast_date: resource.forecast_date ?? null,
       status: resource.status,
       today: resource.today_log_id
         ? {
             target_pages: resource.today_target_pages,
+            carried_pages: resource.today_carried_pages,
             pages_read: resource.today_pages_read,
             confirmed: resource.today_confirmed,
           }

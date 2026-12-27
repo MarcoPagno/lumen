@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Button } from "src/components/ui/button";
 import ReadingEnd from "components/ReadingEnd.jsx";
+import QuoteSelection from "components/study/QuoteSelection.jsx";
+import { getBookUrl, getStudyUrl } from "utils/study.js";
 
 const FAST_READING_WORDS_PER_SECOND = 7;
 
@@ -12,23 +14,29 @@ function isHeading(paragraph) {
 export default function PassageText({ passage, setRead }) {
   const { book, number, total, sections } = passage;
   const isLast = number === total;
+  const source = `${book.title}, ${sections[0].title}`;
 
   return (
     <div className="flex flex-col gap-6">
-      <article className="prose prose-lg max-w-none font-serif dark:prose-invert">
-        {sections.map((section, index) => (
-          <section key={section.title}>
-            {index > 0 && <h2>{section.title}</h2>}
-            {section.paragraphs.map((paragraph, position) =>
-              isHeading(paragraph) ? (
-                <h3 key={position}>{paragraph}</h3>
-              ) : (
-                <p key={position}>{paragraph}</p>
-              ),
-            )}
-          </section>
-        ))}
-      </article>
+      <QuoteSelection author={book.author} source={source}>
+        <article
+          lang={book.language}
+          className="prose prose-lg max-w-none font-serif whitespace-pre-line dark:prose-invert"
+        >
+          {sections.map((section, index) => (
+            <section key={section.title}>
+              {index > 0 && <h2>{section.title}</h2>}
+              {section.paragraphs.map((paragraph, position) =>
+                isHeading(paragraph) ? (
+                  <h3 key={position}>{paragraph}</h3>
+                ) : (
+                  <p key={position}>{paragraph}</p>
+                ),
+              )}
+            </section>
+          ))}
+        </article>
+      </QuoteSelection>
 
       <ReadingEnd
         key={number}
@@ -39,17 +47,29 @@ export default function PassageText({ passage, setRead }) {
           passage.word_count / FAST_READING_WORDS_PER_SECOND,
         )}
         question="Terminou este trecho?"
-        doneLabel={isLast ? "Você terminou o livro. Deo gratias." : "Lido"}
+        doneLabel={isLast ? "Você terminou o livro." : "Lido"}
         onSave={setRead}
       >
-        {passage.is_read && !isLast && (
-          <Button asChild className="self-start">
-            <Link
-              href={`/leituras/espirituais/${book.slug}?trecho=${number + 1}`}
-            >
-              Ler o próximo trecho
-            </Link>
-          </Button>
+        {passage.is_read && (
+          <div className="flex flex-wrap gap-2">
+            {!isLast && (
+              <Button asChild>
+                <Link href={`${getBookUrl(book)}?trecho=${number + 1}`}>
+                  Ler o próximo trecho
+                </Link>
+              </Button>
+            )}
+            <Button asChild variant="outline">
+              <Link
+                href={getStudyUrl({
+                  title: book.title,
+                  source: `${book.author}, ${source}`,
+                })}
+              >
+                Estudar isto
+              </Link>
+            </Button>
+          </div>
         )}
       </ReadingEnd>
 
@@ -61,8 +81,9 @@ export default function PassageText({ passage, setRead }) {
           rel="noreferrer"
           className="underline"
         >
-          Pocket Terço
+          {passage.source_name}
         </a>
+        {book.translator && `, tradução de ${book.translator}`}
       </p>
     </div>
   );

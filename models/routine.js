@@ -2,6 +2,7 @@ import database from "infra/database.js";
 import localDate from "infra/date.js";
 import { ValidationError, NotFoundError } from "infra/errors.js";
 import readingGoalModel from "models/reading-goal.js";
+import philosophyBooks from "models/philosophy-books.json";
 import reviewModel from "models/review.js";
 import seasonModel from "models/season.js";
 import templates from "models/routine-templates.json";
@@ -10,6 +11,7 @@ const PERIODS = ["morning", "afternoon", "evening", "anytime"];
 const EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
 const OBLIGATION_KEYS = ["mass", "fast", "abstinence", "friday_penance"];
 const WEEK_LENGTH = 7;
+const PHILOSOPHY_SLUGS = philosophyBooks.map(({ slug }) => slug);
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -120,8 +122,9 @@ async function loadAutoStatus(userId, from, to) {
     readings,
     reviews,
     dueQueue,
-    spiritualLogs,
-    spiritualReadings,
+    bookLogs,
+    bookReadings,
+    disputations,
   ] = await Promise.all([
     findRows(
       `SELECT DISTINCT to_char(entry_date, 'YYYY-MM-DD') AS date
@@ -158,17 +161,28 @@ async function loadAutoStatus(userId, from, to) {
     ),
     reviewModel.getDueQueueForUser(userId),
     findRows(
-      `SELECT DISTINCT to_char(l.log_date, 'YYYY-MM-DD') AS date
+      `SELECT DISTINCT
+         to_char(l.log_date, 'YYYY-MM-DD') AS date,
+         r.book_slug = ANY($4::text[]) AS is_philosophy
        FROM spiritual_reading_logs l
        JOIN spiritual_readings r ON r.id = l.reading_id
        WHERE r.user_id = $1 AND l.log_date BETWEEN $2 AND $3;`,
-      [userId, from, to],
+      [userId, from, to, PHILOSOPHY_SLUGS],
     ),
     findRows(
-      `SELECT to_char(min(started_date), 'YYYY-MM-DD') AS since
+      `SELECT
+         to_char(started_date, 'YYYY-MM-DD') AS since,
+         book_slug = ANY($2::text[]) AS is_philosophy
        FROM spiritual_readings
-       WHERE user_id = $1 AND status = 'active';`,
-      [userId],
+       WHERE user_id = $1 AND status = 'active'
+       ORDER BY spiritual_readings.started_date;`,
+      [userId, PHILOSOPHY_SLUGS],
+    ),
+    findRows(
+      `SELECT to_char(completed_date, 'YYYY-MM-DD') AS date
+       FROM disputations
+       WHERE user_id = $1 AND completed_date BETWEEN $2 AND $3;`,
+      [userId, localDate.addDays(from, 1 - WEEK_LENGTH), to],
     ),
   ]);
 
@@ -186,16 +200,32 @@ async function loadAutoStatus(userId, from, to) {
     studyReview.set(localDate.getTodayDateOnly(), false);
   }
 
-  const readingSince = spiritualReadings[0].since;
-  const spiritualBook = new Map([
-    ...everyDay
-      .filter((day) => readingSince && day >= readingSince)
-      .map((day) => [day, false]),
-    ...spiritualLogs.map((row) => [row.date, true]),
-  ]);
+  function getBookStatus(isPhilosophy) {
+    const isFromShelf = (row) => row.is_philosophy === isPhilosophy;
+    const since = bookReadings.find(isFromShelf)?.since;
+    return new Map([
+      ...everyDay
+        .filter((day) => since && day >= since)
+        .map((day) => [day, false]),
+      ...bookLogs.filter(isFromShelf).map((row) => [row.date, true]),
+    ]);
+  }
+
+  // Once a week, on any day of it: it counts for the seven days that follow.
+  const disputation = new Map(
+    everyDay.map((day) => [
+      day,
+      disputations.some(({ date }) => {
+        const age = localDate.diffInDays(date, day);
+        return age >= 0 && age < WEEK_LENGTH;
+      }),
+    ]),
+  );
 
   return {
-    spiritual_book: spiritualBook,
+    spiritual_book: getBookStatus(false),
+    philosophy_book: getBookStatus(true),
+    disputation,
     diary: ownedDaily(diary),
     quick_reading: ownedDaily(readings),
     reading_goal: new Map(goals.map((row) => [row.date, row.is_done])),

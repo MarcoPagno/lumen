@@ -51,7 +51,14 @@ async function findById(topicId, userId) {
 async function findAllByUser(userId) {
   const result = await database.query({
     text: `
-      SELECT topics.*, to_char(studied_at, 'YYYY-MM-DD') AS studied_at
+      SELECT
+        topics.*,
+        to_char(studied_at, 'YYYY-MM-DD') AS studied_at,
+        (
+          SELECT to_char(min(r.scheduled_date), 'YYYY-MM-DD')
+          FROM reviews r
+          WHERE r.topic_id = topics.id AND r.completed_at IS NULL
+        ) AS next_review_date
       FROM topics
       WHERE user_id = $1
       ORDER BY topics.studied_at DESC, topics.created_at DESC;`,

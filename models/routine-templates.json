@@ -75,6 +75,22 @@
     "is_suggested": false
   },
   {
+    "slug": "leitura-filosofia",
+    "title": "Leitura de filosofia",
+    "period": "anytime",
+    "link": "/estudos/obras",
+    "auto_source": "philosophy_book",
+    "is_suggested": false
+  },
+  {
+    "slug": "disputa",
+    "title": "Disputa da semana",
+    "period": "anytime",
+    "weekdays": [6],
+    "link": "/estudos/disputas",
+    "auto_source": "disputation"
+  },
+  {
     "slug": "dever",
     "title": "O trabalho mais importante do dia, bem feito",
     "period": "anytime",

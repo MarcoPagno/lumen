@@ -6,27 +6,15 @@ import {
   House,
   ListChecks,
   NotebookPen,
-  Sprout,
 } from "lucide-react";
+
+// Coloured in the menu and in the tabs when one of the seasons is near.
+export const SEASONS_PAGE = "/tempos";
 
 // The menu shows one entry per section; the pages of a section are the tabs at
 // the top of each of them. `related` pages belong to it without having a tab.
 export const SECTIONS = [
   { label: "Hoje", icon: House, pages: [{ href: "/", label: "Hoje" }] },
-  {
-    key: "season",
-    label: "Quaresma e Advento",
-    hint: "Oferecimentos e leituras",
-    icon: Sprout,
-    pages: [
-      {
-        href: "/tempos",
-        label: "Quaresma e Advento",
-        feature: "read:routine:self",
-      },
-    ],
-    related: ["/tempos/[text]"],
-  },
   {
     label: "Leitura",
     hint: "Ler agora, espirituais, metas",
@@ -74,16 +62,39 @@ export const SECTIONS = [
     ],
   },
   {
-    label: "Estudar tema novo",
+    label: "Estudos",
+    hint: "Temas, perguntas, disputas, filosofia",
     icon: GraduationCap,
     pages: [
+      { href: "/estudos", label: "Meus temas", feature: "read:topic:self" },
       {
-        href: "/temas/novo",
-        label: "Estudar tema novo",
-        feature: "create:topic",
+        href: "/estudos/perguntas",
+        label: "Grandes perguntas",
+        feature: "read:topic:self",
+      },
+      {
+        href: "/estudos/disputas",
+        label: "Disputas",
+        feature: "read:topic:self",
+      },
+      {
+        href: "/estudos/obras",
+        label: "Obras de filosofia",
+        feature: "read:book:self",
+      },
+      {
+        href: "/estudos/citacoes",
+        label: "Citações",
+        feature: "read:reading_log:self",
       },
     ],
-    related: ["/temas/[topic_id]/revisar"],
+    related: [
+      "/estudos/perguntas/[question_id]",
+      "/estudos/disputas/[disputation_id]",
+      "/estudos/obras/[slug]",
+      "/temas/novo",
+      "/temas/[topic_id]/revisar",
+    ],
   },
   {
     label: "Calendário",
@@ -93,7 +104,7 @@ export const SECTIONS = [
   },
   {
     label: "Minha rotina",
-    hint: "Editar a lista, penitências",
+    hint: "Penitências, Quaresma e Advento",
     icon: ListChecks,
     pages: [
       { href: "/rotina", label: "Rotina", feature: "read:routine:self" },
@@ -102,7 +113,13 @@ export const SECTIONS = [
         label: "Penitências",
         feature: "read:penance:self",
       },
+      {
+        href: SEASONS_PAGE,
+        label: "Quaresma e Advento",
+        feature: "read:routine:self",
+      },
     ],
+    related: ["/tempos/[text]"],
   },
 ];
 

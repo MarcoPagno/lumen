@@ -103,6 +103,7 @@ async function findMissedReadings(userId) {
         g.id AS goal_id,
         g.title,
         g.status,
+        g.missed_day_policy,
         l.target_pages,
         l.pages_read,
         to_char(l.log_date, 'YYYY-MM-DD') AS missed_date
@@ -136,7 +137,10 @@ function pickFromCatalog(exceptType) {
 function buildPenanceForMissedReading(row) {
   const missingPages = Math.max(row.target_pages - row.pages_read, 1);
 
-  if (row.status === "active" && Math.random() < 0.5) {
+  // With `catch_up` the missed pages are already owed on the next day.
+  const canAskForPages =
+    row.status === "active" && row.missed_day_policy !== "catch_up";
+  if (canAskForPages && Math.random() < 0.5) {
     const extraPages = Math.max(5, Math.round(missingPages / 2));
     return {
       type: "leitura_extra",

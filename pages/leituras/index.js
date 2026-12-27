@@ -8,9 +8,11 @@ import { Button } from "src/components/ui/button";
 import { Textarea } from "src/components/ui/textarea";
 import { Alert, AlertDescription, AlertTitle } from "src/components/ui/alert";
 import { ReadingMetaBadges, ThemeBadges } from "components/ReadingBadges.jsx";
+import QuoteSelection from "components/study/QuoteSelection.jsx";
 import FavoriteButton from "components/FavoriteButton.jsx";
 import readingService from "services/readingService.js";
 import { parseApiError } from "utils/api.js";
+import { getStudyUrl } from "utils/study.js";
 import {
   SOURCE_LABELS,
   getAuthorYears,
@@ -98,7 +100,10 @@ export default function LeiturasPage() {
     setReading((current) => ({ ...current, is_favorite: isFavorite }));
   }
 
-  async function handleLog(status, { continueToNextPart = false } = {}) {
+  async function handleLog(
+    status,
+    { continueToNextPart = false, isStudying = false } = {},
+  ) {
     setIsSaving(true);
     try {
       const response = await readingService.saveLog({
@@ -109,6 +114,15 @@ export default function LeiturasPage() {
       });
       if (response.ok) {
         cache.delete(getNextReadingKey());
+        if (isStudying) {
+          router.push(
+            getStudyUrl({
+              title: reading.title,
+              source: `${reading.author.name}, ${reading.title}`,
+            }),
+          );
+          return;
+        }
         if (continueToNextPart && reading.next_part_id) {
           router.push(`/leituras?id=${reading.next_part_id}`);
           return;
@@ -184,10 +198,12 @@ export default function LeiturasPage() {
           Carregando texto...
         </p>
       ) : reading.content ? (
-        <article
-          className="prose prose-lg dark:prose-invert max-w-none font-serif"
-          dangerouslySetInnerHTML={{ __html: reading.content }}
-        />
+        <QuoteSelection author={reading.author.name} source={reading.title}>
+          <article
+            className="prose prose-lg dark:prose-invert max-w-none font-serif"
+            dangerouslySetInnerHTML={{ __html: reading.content }}
+          />
+        </QuoteSelection>
       ) : (
         <Alert>
           <AlertTitle>Não foi possível carregar o texto agora</AlertTitle>
@@ -259,6 +275,13 @@ export default function LeiturasPage() {
               : `Li — continuar para a parte ${reading.part_number + 1} de ${reading.part_total}`}
           </Button>
         )}
+        <Button
+          variant="outline"
+          onClick={() => handleLog("read", { isStudying: true })}
+          disabled={isSaving}
+        >
+          Li, quero estudar isto
+        </Button>
         <div className="flex gap-2">
           <Button
             className="flex-1"

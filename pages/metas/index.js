@@ -6,6 +6,7 @@ import { Input } from "src/components/ui/input";
 import { Label } from "src/components/ui/label";
 import Card, { LoadError } from "components/Card.jsx";
 import FormError from "components/FormError.jsx";
+import GoalPlanFields from "components/GoalPlanFields.jsx";
 import GoalLogForm from "components/today/GoalLogForm.jsx";
 import localDate from "infra/date.js";
 import readingGoalService from "services/readingGoalService.js";
@@ -14,6 +15,12 @@ import { useToday } from "hooks/useToday.js";
 import { useForm } from "hooks/useForm.js";
 import { fetchAPI } from "utils/fetcher.js";
 import { formatShortDate, pluralize } from "utils/dates.js";
+import {
+  describeTodayQuota,
+  formatFullDate,
+  getPlanValues,
+  toPlanInput,
+} from "utils/readingGoals.js";
 
 export default function MetasPage() {
   const { data, error, isLoading, mutate } = useSWR(
@@ -78,7 +85,8 @@ function NewGoalForm({ onCreated }) {
     setErrorMessage,
     handleChange,
     resetForm,
-  } = useForm({ title: "", total_pages: "", deadline_date: "" });
+  } = useForm({ title: "", total_pages: "" });
+  const [plan, setPlan] = useState(() => getPlanValues());
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -88,7 +96,7 @@ function NewGoalForm({ onCreated }) {
       const response = await readingGoalService.createGoal({
         title: formData.title,
         total_pages: Number(formData.total_pages),
-        deadline_date: formData.deadline_date,
+        ...toPlanInput(plan),
       });
       if (response.ok) {
         resetForm();
@@ -127,17 +135,11 @@ function NewGoalForm({ onCreated }) {
         />
       </div>
 
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="deadline_date">Ler até</Label>
-        <Input
-          id="deadline_date"
-          name="deadline_date"
-          type="date"
-          value={formData.deadline_date}
-          onChange={handleChange}
-          required
-        />
-      </div>
+      <GoalPlanFields
+        plan={plan}
+        onChange={setPlan}
+        totalPages={Number(formData.total_pages)}
+      />
 
       <Button type="submit" disabled={isLoading}>
         {isLoading ? "Criando..." : "Criar meta"}
@@ -149,8 +151,7 @@ function NewGoalForm({ onCreated }) {
 }
 
 function GoalCard({ goal, onChange }) {
-  const [isChangingDeadline, setIsChangingDeadline] = useState(false);
-  const [deadline, setDeadline] = useState("");
+  const [isAdjusting, setIsAdjusting] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
 
   const today = useToday()?.date ?? localDate.getTodayDateOnly();
@@ -164,8 +165,8 @@ function GoalCard({ goal, onChange }) {
     setErrorMessage(null);
     const response = await readingGoalService.updateGoal(goal.id, changes);
     if (response.ok) {
-      setIsChangingDeadline(false);
-      onChange();
+      setIsAdjusting(false);
+      await onChange();
     } else {
       setErrorMessage(await parseApiError(response));
     }
@@ -182,7 +183,9 @@ function GoalCard({ goal, onChange }) {
       <div className="flex items-start justify-between gap-3">
         <h3 className="font-medium">{goal.title}</h3>
         <span className="shrink-0 text-sm text-muted-foreground">
-          até {formatShortDate(goal.deadline_date)}
+          {goal.pages_per_day
+            ? `${pluralize(goal.pages_per_day, "página", "páginas")} por dia`
+            : `até ${formatShortDate(goal.deadline_date)}`}
         </span>
       </div>
 
@@ -199,6 +202,9 @@ function GoalCard({ goal, onChange }) {
       </div>
       <p className="text-sm text-muted-foreground">
         {goal.pages_read} de {goal.total_pages} páginas
+        {goal.pages_per_day &&
+          !isCompleted &&
+          `. Previsão de término: ${formatFullDate(goal.forecast_date)}`}
       </p>
 
       {isCompleted && <p className="font-medium">Livro terminado hoje!</p>}
@@ -207,16 +213,14 @@ function GoalCard({ goal, onChange }) {
         <p className="text-sm">
           O prazo passou e faltam{" "}
           {pluralize(goal.total_pages - goal.pages_read, "página", "páginas")}.
-          Escolha uma nova data para recalcular a meta de cada dia.
+          Escolha uma nova data ou quantas páginas ler por dia.
         </p>
       )}
 
       {goal.today && !goal.is_overdue && !isCompleted && (
         <p>
           {goal.today.confirmed ? "Meta de hoje cumprida: " : "Hoje: "}
-          <strong>
-            {pluralize(goal.today.target_pages, "página", "páginas")}
-          </strong>
+          <strong>{describeTodayQuota(goal.today)}</strong>
         </p>
       )}
 
@@ -247,46 +251,76 @@ function GoalCard({ goal, onChange }) {
         </details>
       )}
 
-      {!isCompleted && (
-        <div className="flex flex-wrap items-center gap-2">
-          {isChangingDeadline || goal.is_overdue ? (
-            <form
-              className="flex flex-wrap items-center gap-2"
-              onSubmit={(event) => {
-                event.preventDefault();
-                updateGoal({ deadline_date: deadline });
-              }}
-            >
-              <Input
-                type="date"
-                aria-label="Novo prazo"
-                className="w-44"
-                min={today}
-                value={deadline}
-                onChange={(event) => setDeadline(event.target.value)}
-                required
-              />
-              <Button type="submit">Salvar prazo</Button>
-            </form>
-          ) : (
-            <Button
-              variant="ghost"
-              onClick={() => {
-                setDeadline(goal.deadline_date);
-                setIsChangingDeadline(true);
-              }}
-            >
-              Mudar prazo
+      {!isCompleted &&
+        (isAdjusting || goal.is_overdue ? (
+          <AdjustGoalForm
+            goal={goal}
+            onSave={updateGoal}
+            onCancel={goal.is_overdue ? null : () => setIsAdjusting(false)}
+          />
+        ) : (
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="outline" onClick={() => setIsAdjusting(true)}>
+              Ajustar meta
             </Button>
-          )}
-          <Button variant="ghost" onClick={handleAbandon}>
-            Desistir
-          </Button>
-        </div>
+            <Button variant="ghost" onClick={handleAbandon}>
+              Desistir
+            </Button>
+          </div>
+        ))}
+
+      {goal.is_overdue && (
+        <Button variant="ghost" className="self-start" onClick={handleAbandon}>
+          Desistir
+        </Button>
       )}
 
       <FormError error={errorMessage} />
     </Card>
+  );
+}
+
+function AdjustGoalForm({ goal, onSave, onCancel }) {
+  const [plan, setPlan] = useState(() => getPlanValues(goal));
+  const [isSaving, setIsSaving] = useState(false);
+  const carriedPages = goal.today?.carried_pages ?? 0;
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setIsSaving(true);
+    await onSave(toPlanInput(plan));
+    setIsSaving(false);
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-4 border-t border-border pt-4"
+    >
+      <GoalPlanFields
+        plan={plan}
+        onChange={setPlan}
+        totalPages={goal.total_pages}
+        pagesRead={goal.pages_read}
+        pagesReadToday={goal.today?.pages_read ?? 0}
+      />
+      {carriedPages > 0 && (
+        <p className="text-sm text-muted-foreground">
+          Ao salvar, o plano recomeça de hoje, sem acumular{" "}
+          {pluralize(carriedPages, "página atrasada", "páginas atrasadas")}.
+        </p>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <Button type="submit" disabled={isSaving}>
+          {isSaving ? "Salvando..." : "Salvar ajuste"}
+        </Button>
+        {onCancel && (
+          <Button type="button" variant="ghost" onClick={onCancel}>
+            Cancelar
+          </Button>
+        )}
+      </div>
+    </form>
   );
 }
 

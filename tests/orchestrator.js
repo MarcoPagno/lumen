@@ -189,7 +189,11 @@ async function createReadingGoal(user, goalObject) {
   return await readingGoalModel.create(user.id, {
     title: goalObject?.title || faker.lorem.words(3),
     total_pages: goalObject?.total_pages ?? 100,
-    deadline_date: goalObject?.deadline_date ?? addDays(10),
+    deadline_date:
+      goalObject?.deadline_date ??
+      (goalObject?.pages_per_day ? null : addDays(10)),
+    pages_per_day: goalObject?.pages_per_day,
+    missed_day_policy: goalObject?.missed_day_policy,
     book_id: goalObject?.book_id ?? null,
   });
 }

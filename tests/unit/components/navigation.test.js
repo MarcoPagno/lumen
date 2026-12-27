@@ -77,6 +77,14 @@ describe("Navigation", () => {
     expect(far).not.toContain("data-liturgical");
   });
 
+  test("keeps the seasons inside the routine, as a tab", () => {
+    useToday.mockReturnValue({ date: "2027-02-03" });
+    const tabs = renderAt("/rotina", <SectionTabs />);
+    expect(tabs).toContain('href="/tempos"');
+    expect(tabs).toContain('data-liturgical="violet"');
+    expect(renderAt("/tempos", <NavMenu />)).not.toContain('href="/tempos"');
+  });
+
   test("shows visitors only the public sections", () => {
     const html = renderAt("/", <NavMenu />, null);
     expect(html).toContain("Oração");
