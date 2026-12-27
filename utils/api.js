@@ -41,6 +41,18 @@ const TRANSLATIONS = [
     /^This passage can't be changed/,
     "Só dá para desfazer o último trecho lido hoje.",
   ],
+  [
+    /^Question must have between/,
+    "Escreva a pergunta em uma frase, de 5 a 200 letras.",
+  ],
+  [/^Text must have between/, "Escreva algo, com até 20 mil letras."],
+  [/^Quote must have between/, "A citação precisa ter de 3 a 2000 letras."],
+  [
+    /^The disputation is incomplete/,
+    "Para concluir, escreva sua resposta e responda a cada objeção.",
+  ],
+  [/^A disputation takes up to (\d+)/, "São até $1 objeções."],
+  [/^Answer the question before/, "Responda à pergunta primeiro."],
   [/^No reading available/, "Não há leitura disponível."],
   [/^This page was already added/, "Esta página já foi adicionada."],
   [/^Could not access the page/, "Não foi possível abrir essa página."],

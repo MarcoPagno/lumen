@@ -62,16 +62,39 @@ export const SECTIONS = [
     ],
   },
   {
-    label: "Estudar tema novo",
+    label: "Estudos",
+    hint: "Temas, perguntas, disputas, filosofia",
     icon: GraduationCap,
     pages: [
+      { href: "/estudos", label: "Meus temas", feature: "read:topic:self" },
       {
-        href: "/temas/novo",
-        label: "Estudar tema novo",
-        feature: "create:topic",
+        href: "/estudos/perguntas",
+        label: "Grandes perguntas",
+        feature: "read:topic:self",
+      },
+      {
+        href: "/estudos/disputas",
+        label: "Disputas",
+        feature: "read:topic:self",
+      },
+      {
+        href: "/estudos/obras",
+        label: "Obras de filosofia",
+        feature: "read:book:self",
+      },
+      {
+        href: "/estudos/citacoes",
+        label: "Citações",
+        feature: "read:reading_log:self",
       },
     ],
-    related: ["/temas/[topic_id]/revisar"],
+    related: [
+      "/estudos/perguntas/[question_id]",
+      "/estudos/disputas/[disputation_id]",
+      "/estudos/obras/[slug]",
+      "/temas/novo",
+      "/temas/[topic_id]/revisar",
+    ],
   },
   {
     label: "Calendário",

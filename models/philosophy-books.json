@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "criton",
+    "title": "Críton",
+    "author": "Platão",
+    "description": "Sócrates, preso e condenado, pode fugir. Deve? Um diálogo curto sobre a lei e a justiça.",
+    "language": "pt",
+    "source_name": "Wikisource (CC BY-SA)",
+    "source_url": "https://pt.wikisource.org/wiki/Cr%C3%ADton",
+    "days": 7
+  },
+  {
+    "slug": "reflexoes-sobre-a-vaidade",
+    "title": "Reflexões sobre a vaidade dos homens",
+    "author": "Matias Aires",
+    "description": "Reflexões curtas do filósofo paulista do século XVIII. Escrito em português, com o sabor da época.",
+    "language": "pt",
+    "source_name": "Wikisource",
+    "source_url": "https://pt.wikisource.org/wiki/Reflex%C3%B5es_sobre_a_Vaidade_dos_Homens_(1980)",
+    "days": 140
+  },
+  {
+    "slug": "apologia-de-socrates",
+    "title": "Apologia de Sócrates",
+    "author": "Platão",
+    "description": "A defesa de Sócrates diante do tribunal. A melhor porta de entrada para a filosofia.",
+    "language": "en",
+    "translator": "Benjamin Jowett",
+    "source_name": "Project Gutenberg",
+    "source_url": "https://www.gutenberg.org/ebooks/1656",
+    "days": 15
+  },
+  {
+    "slug": "manual-de-epicteto",
+    "title": "Manual de Epicteto",
+    "author": "Epicteto",
+    "description": "O que depende de nós e o que não depende. O essencial dos estoicos, em conselhos breves.",
+    "language": "en",
+    "translator": "Thomas Wentworth Higginson",
+    "source_name": "Project Gutenberg",
+    "source_url": "https://www.gutenberg.org/ebooks/45109",
+    "days": 28
+  },
+  {
+    "slug": "meditacoes",
+    "title": "Meditações",
+    "author": "Marco Aurélio",
+    "description": "O caderno particular de um imperador que tentava ser um homem bom.",
+    "language": "en",
+    "translator": "George Long",
+    "source_name": "Project Gutenberg",
+    "source_url": "https://www.gutenberg.org/ebooks/15877",
+    "days": 63
+  },
+  {
+    "slug": "consolacao-da-filosofia",
+    "title": "A consolação da filosofia",
+    "author": "Boécio",
+    "description": "À espera da execução, Boécio conversa com a Filosofia sobre a sorte, o bem e a liberdade.",
+    "language": "en",
+    "translator": "H. R. James",
+    "source_name": "Project Gutenberg",
+    "source_url": "https://www.gutenberg.org/ebooks/14328",
+    "days": 77
+  },
+  {
+    "slug": "discurso-do-metodo",
+    "title": "Discurso do método",
+    "author": "René Descartes",
+    "description": "Duvidar de tudo para achar uma certeza. Onde começa a filosofia moderna.",
+    "language": "en",
+    "translator": "John Veitch",
+    "source_name": "Project Gutenberg",
+    "source_url": "https://www.gutenberg.org/ebooks/59",
+    "days": 33
+  },
+  {
+    "slug": "ortodoxia",
+    "title": "Ortodoxia",
+    "author": "G. K. Chesterton",
+    "description": "Como Chesterton descobriu, por conta própria, o que já era antigo. Cheio de humor e paradoxos.",
+    "language": "en",
+    "source_name": "Project Gutenberg",
+    "source_url": "https://www.gutenberg.org/ebooks/16769",
+    "days": 83
+  },
+  {
+    "slug": "etica-a-nicomaco",
+    "title": "Ética a Nicômaco",
+    "author": "Aristóteles",
+    "description": "O que é a felicidade e como as virtudes se formam. Denso e longo, mas fundamental.",
+    "language": "en",
+    "translator": "D. P. Chase",
+    "source_name": "Project Gutenberg",
+    "source_url": "https://www.gutenberg.org/ebooks/8438",
+    "days": 164
+  }
+]

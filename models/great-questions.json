@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "verdade",
+    "title": "O que é a verdade?",
+    "themes": ["conhecimento", "logica"]
+  },
+  {
+    "slug": "liberdade",
+    "title": "Somos livres?",
+    "themes": ["liberdade", "alma-e-consciencia"]
+  },
+  {
+    "slug": "vida-boa",
+    "title": "O que é uma vida boa?",
+    "themes": ["etica", "virtudes"]
+  },
+  {
+    "slug": "justica",
+    "title": "O que é a justiça?",
+    "themes": ["politica", "etica"]
+  },
+  {
+    "slug": "deus",
+    "title": "Deus existe?",
+    "themes": ["fe-e-razao", "metafisica"]
+  },
+  {
+    "slug": "mal",
+    "title": "Por que existe o mal?",
+    "themes": ["cruz-e-sofrimento", "etica"]
+  },
+  {
+    "slug": "homem",
+    "title": "O que é o homem?",
+    "themes": ["alma-e-consciencia", "metafisica"]
+  },
+  {
+    "slug": "certeza",
+    "title": "O que posso conhecer com certeza?",
+    "themes": ["conhecimento", "fe-e-razao"]
+  },
+  {
+    "slug": "morte",
+    "title": "O que a morte diz sobre a vida?",
+    "themes": ["novissimos", "morte"]
+  },
+  {
+    "slug": "beleza",
+    "title": "O que é a beleza?",
+    "themes": ["arte-e-beleza", "cultura"]
+  },
+  {
+    "slug": "outros",
+    "title": "O que devo aos outros?",
+    "themes": ["doutrina-social", "politica"]
+  },
+  {
+    "slug": "amor",
+    "title": "O que é amar alguém?",
+    "themes": ["amor", "familia"]
+  },
+  {
+    "slug": "cultura",
+    "title": "Para que serve a cultura?",
+    "themes": ["cultura", "educacao"]
+  },
+  {
+    "slug": "progresso",
+    "title": "O progresso nos torna melhores?",
+    "themes": ["modernidade", "ideologias"]
+  }
+]

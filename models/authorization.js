@@ -123,6 +123,9 @@ function filterOutput(user, feature, resource) {
         status: resource.status,
         created_at: resource.created_at,
         updated_at: resource.updated_at,
+        ...("next_review_date" in resource && {
+          next_review_date: resource.next_review_date,
+        }),
       };
     }
     throw new ForbiddenError({

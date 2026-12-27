@@ -2,10 +2,32 @@ import database from "infra/database.js";
 import localDate from "infra/date.js";
 import { NotFoundError, ValidationError } from "infra/errors.js";
 import pocketterco from "infra/sources/pocketterco.js";
+import philosophyBooks from "models/philosophy-books.json";
+import philosophyText from "models/philosophy-text.js";
 import routineModel from "models/routine.js";
-import catalogue from "models/spiritual-books.json";
+import spiritualBooks from "models/spiritual-books.json";
 
-const ROUTINE_TEMPLATE = "leitura-espiritual";
+// Books read a passage a day. It began with the spiritual ones, hence the
+// name; philosophy now has a shelf of its own.
+const catalogue = [
+  ...spiritualBooks.map((book) => ({
+    ...book,
+    shelf: "spiritual",
+    language: "pt",
+    source_name: "Pocket Terço",
+    source_url: pocketterco.getBookUrl(book.slug),
+  })),
+  ...philosophyBooks.map((book) => ({ ...book, shelf: "philosophy" })),
+];
+
+const SHELVES = {
+  spiritual: { source: pocketterco, routineTemplate: "leitura-espiritual" },
+  philosophy: {
+    source: philosophyText,
+    routineTemplate: "leitura-filosofia",
+  },
+};
+
 const TEXT_TTL_IN_MILLISECONDS = 24 * 60 * 60 * 1000;
 
 // Changing these sizes renumbers the passages, and so moves the bookmark of
@@ -97,7 +119,9 @@ async function loadPassages(slug) {
   }
 
   try {
-    const passages = splitIntoPassages(await pocketterco.fetchChapters(slug));
+    const passages = splitIntoPassages(
+      await SHELVES[findBook(slug).shelf].source.fetchChapters(slug),
+    );
     if (passages.length === 0) throw new Error(`No text found for ${slug}`);
     textCache.set(slug, { passages, loadedAt: Date.now() });
     return passages;
@@ -181,7 +205,9 @@ async function start(userId, slug) {
         updated_at = timezone('utc', now());`,
     values: [userId, slug, passages.length, localDate.getTodayDateOnly()],
   });
-  await routineModel.createItem(userId, { template_slug: ROUTINE_TEMPLATE });
+  await routineModel.createItem(userId, {
+    template_slug: SHELVES[book.shelf].routineTemplate,
+  });
 
   return describeBook(book, await findReading(userId, slug));
 }
@@ -222,7 +248,14 @@ async function getPassage(userId, slug, requestedNumber) {
 
   const passage = passages[number - 1];
   return {
-    book: { slug, title: book.title, author: book.author },
+    book: {
+      slug,
+      title: book.title,
+      author: book.author,
+      shelf: book.shelf,
+      language: book.language,
+      translator: book.translator ?? null,
+    },
     number,
     total,
     is_read: number <= reading.passages_read,
@@ -231,7 +264,8 @@ async function getPassage(userId, slug, requestedNumber) {
     word_count: countWords(
       passage.sections.flatMap(({ paragraphs }) => paragraphs),
     ),
-    source_url: pocketterco.getBookUrl(slug),
+    source_name: book.source_name,
+    source_url: book.source_url,
   };
 }
 

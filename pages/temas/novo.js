@@ -9,6 +9,20 @@ import topicService from "services/topicService.js";
 import { parseApiError } from "utils/api.js";
 
 export default function NovoTemaPage() {
+  const { isReady, query } = useRouter();
+  if (!isReady) return null;
+
+  // Comes filled in when the topic starts from a reading.
+  return (
+    <NewTopicForm
+      key={query.titulo}
+      title={query.titulo ?? ""}
+      source={query.fonte ?? ""}
+    />
+  );
+}
+
+function NewTopicForm({ title, source }) {
   const router = useRouter();
   const {
     formData,
@@ -18,8 +32,8 @@ export default function NovoTemaPage() {
     setErrorMessage,
     handleChange,
   } = useForm({
-    title: "",
-    source: "",
+    title,
+    source,
     initial_explanation: "",
   });
 
@@ -29,7 +43,7 @@ export default function NovoTemaPage() {
     try {
       const response = await topicService.createTopic(formData);
       if (response.ok) {
-        router.push("/");
+        router.push("/estudos");
         return;
       }
       setErrorMessage(await parseApiError(response));

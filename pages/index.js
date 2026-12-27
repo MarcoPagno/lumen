@@ -14,6 +14,7 @@ import ForgottenYesterday from "components/today/ForgottenYesterday.jsx";
 import MeditationCard from "components/today/MeditationCard.jsx";
 import SpiritualBooks from "components/today/SpiritualBooks.jsx";
 import QuickReading from "components/today/QuickReading.jsx";
+import { DueQuestion, QuoteOfTheDay } from "components/today/StudyToday.jsx";
 import SeasonCard from "components/today/SeasonCard.jsx";
 import WeekRecord from "components/today/WeekRecord.jsx";
 import WeeklyFocus from "components/today/WeeklyFocus.jsx";
@@ -42,6 +43,10 @@ export default function Home() {
         <SpiritualBooks date={today.date} />
       )}
       {user?.features?.includes("read:reading") && <QuickReading />}
+      {user?.features?.includes("read:topic:self") && <DueQuestion />}
+      {user?.features?.includes("read:reading_log:self") && (
+        <QuoteOfTheDay date={today.date} />
+      )}
       {user?.features?.includes("read:routine:self") ? (
         <Routine user={user} today={today} day={day} />
       ) : (

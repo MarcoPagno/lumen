@@ -347,6 +347,19 @@ async function getHistory(topicId, userId) {
   return { topic, reviews: result.rows };
 }
 
+// While the cycle goes on the explanations stay hidden, so that each review is
+// written from memory.
+async function getFinishedHistory(topicId, userId) {
+  const history = await getHistory(topicId, userId);
+  if (history.topic.status !== "completed") {
+    throw new ValidationError({
+      message: "The review cycle of this topic is not over",
+      action: "Finish the reviews to see every explanation",
+    });
+  }
+  return history;
+}
+
 function validateContent(content) {
   if (!content || typeof content !== "string" || content.trim().length < 1) {
     throw new ValidationError({
@@ -367,6 +380,7 @@ const reviewModel = {
   complete,
   decidePromotion,
   getHistory,
+  getFinishedHistory,
   // Exported for unit testing the pure date-scheduling logic.
   getEndOfWeekSunday,
   getEndOfMonth,
